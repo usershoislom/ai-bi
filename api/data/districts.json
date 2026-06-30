@@ -1,0 +1,2010 @@
+[
+  {
+    "code": "AN-202",
+    "parent_code": "UZ-AN",
+    "name_uz": "Oltinko‘l tumani",
+    "name_uz_cyril": "Олтинкўл тумани",
+    "name_ru": "Алтынкульский район",
+    "name_kaa": "Oltinko‘l tumani"
+  },
+  {
+    "code": "AN-203",
+    "parent_code": "UZ-AN",
+    "name_uz": "Andijon tumani",
+    "name_uz_cyril": "Андижон тумани",
+    "name_ru": "Андижанский район",
+    "name_kaa": "Andijon tumani"
+  },
+  {
+    "code": "AN-206",
+    "parent_code": "UZ-AN",
+    "name_uz": "Baliqchi tumani",
+    "name_uz_cyril": "Балиқчи тумани",
+    "name_ru": "Балыкчинский район",
+    "name_kaa": "Baliqchi tumani"
+  },
+  {
+    "code": "AN-209",
+    "parent_code": "UZ-AN",
+    "name_uz": "Bo‘ston tumani",
+    "name_uz_cyril": "Бўстон тумани",
+    "name_ru": "Бустонский район",
+    "name_kaa": "Bo‘ston tumani"
+  },
+  {
+    "code": "AN-210",
+    "parent_code": "UZ-AN",
+    "name_uz": "Buloqboshi tumani",
+    "name_uz_cyril": "Булоқбоши тумани",
+    "name_ru": "Булакбашинский район",
+    "name_kaa": "Buloqboshi tumani"
+  },
+  {
+    "code": "AN-211",
+    "parent_code": "UZ-AN",
+    "name_uz": "Jalaquduq tumani",
+    "name_uz_cyril": "Жалақудуқ тумани",
+    "name_ru": "Жалакудукский район",
+    "name_kaa": "Jalaquduq tumani"
+  },
+  {
+    "code": "AN-214",
+    "parent_code": "UZ-AN",
+    "name_uz": "Izboskan tumani",
+    "name_uz_cyril": "Избоскан тумани",
+    "name_ru": "Избасканский район",
+    "name_kaa": "Izboskan tumani"
+  },
+  {
+    "code": "AN-217",
+    "parent_code": "UZ-AN",
+    "name_uz": "Ulug‘nor tumani",
+    "name_uz_cyril": "Улуғнор тумани",
+    "name_ru": "Улугноpский район",
+    "name_kaa": "Ulug‘nor tumani"
+  },
+  {
+    "code": "AN-220",
+    "parent_code": "UZ-AN",
+    "name_uz": "Qo‘rg‘ontepa tumani",
+    "name_uz_cyril": "Қўрғонтепа тумани",
+    "name_ru": "Кургантепинский район",
+    "name_kaa": "Qo‘rg‘ontepa tumani"
+  },
+  {
+    "code": "AN-224",
+    "parent_code": "UZ-AN",
+    "name_uz": "Asaka tumani",
+    "name_uz_cyril": "Асака тумани",
+    "name_ru": "Асакинский район",
+    "name_kaa": "Asaka tumani"
+  },
+  {
+    "code": "AN-227",
+    "parent_code": "UZ-AN",
+    "name_uz": "Marxamat tumani",
+    "name_uz_cyril": "Мархамат тумани",
+    "name_ru": "Мархаматский район",
+    "name_kaa": "Marxamat tumani"
+  },
+  {
+    "code": "AN-230",
+    "parent_code": "UZ-AN",
+    "name_uz": "Shaxrixon tumani",
+    "name_uz_cyril": "Шахрихон тумани",
+    "name_ru": "Шахриханский район",
+    "name_kaa": "Shaxrixon tumani"
+  },
+  {
+    "code": "AN-232",
+    "parent_code": "UZ-AN",
+    "name_uz": "Paxtaobod tumani",
+    "name_uz_cyril": "Пахтаобод тумани",
+    "name_ru": "Пахтаабадский район",
+    "name_kaa": "Paxtaobod tumani"
+  },
+  {
+    "code": "AN-236",
+    "parent_code": "UZ-AN",
+    "name_uz": "Xo‘jaobod tumani",
+    "name_uz_cyril": "Хўжаобод тумани",
+    "name_ru": "Ходжаабадский район",
+    "name_kaa": "Xo‘jaobod tumani"
+  },
+  {
+    "code": "AN-237",
+    "parent_code": "UZ-AN",
+    "name_uz": "Bo‘z tumani",
+    "name_uz_cyril": "Bo‘z tumani",
+    "name_ru": "Bo‘z tumani",
+    "name_kaa": "Bo‘z tumani"
+  },
+  {
+    "code": "AN-401",
+    "parent_code": "UZ-AN",
+    "name_uz": "Andijon shahri",
+    "name_uz_cyril": "Андижон шаҳри",
+    "name_ru": "Андижан",
+    "name_kaa": "Andijon shahri"
+  },
+  {
+    "code": "AN-408",
+    "parent_code": "UZ-AN",
+    "name_uz": "Xonobod shahri",
+    "name_uz_cyril": "Хонобод шаҳри",
+    "name_ru": "Ханабад",
+    "name_kaa": "Xonobod shahri"
+  },
+  {
+    "code": "AN-409",
+    "parent_code": "UZ-AN",
+    "name_uz": "Asaka shahri",
+    "name_uz_cyril": "Asaka shahri",
+    "name_ru": "Asaka shahri",
+    "name_kaa": "Asaka shahri"
+  },
+  {
+    "code": "AN-410",
+    "parent_code": "UZ-AN",
+    "name_uz": "Qorasuv shahri",
+    "name_uz_cyril": "Qorasuv shahri",
+    "name_ru": "Qorasuv shahri",
+    "name_kaa": "Qorasuv shahri"
+  },
+  {
+    "code": "AN-411",
+    "parent_code": "UZ-AN",
+    "name_uz": "Shahrixon shahri",
+    "name_uz_cyril": "Shahrixon shahri",
+    "name_ru": "Shahrixon shahri",
+    "name_kaa": "Shahrixon shahri"
+  },
+  {
+    "code": "BU-204",
+    "parent_code": "UZ-BU",
+    "name_uz": "Olot tumani",
+    "name_uz_cyril": "Олот тумани",
+    "name_ru": "Алатский район",
+    "name_kaa": "Olot tumani"
+  },
+  {
+    "code": "BU-207",
+    "parent_code": "UZ-BU",
+    "name_uz": "Buxoro tumani",
+    "name_uz_cyril": "Бухоро тумани",
+    "name_ru": "Бухарский район",
+    "name_kaa": "Buxoro tumani"
+  },
+  {
+    "code": "BU-212",
+    "parent_code": "UZ-BU",
+    "name_uz": "Vobkent tumani",
+    "name_uz_cyril": "Вобкент тумани",
+    "name_ru": "Вабкентский район",
+    "name_kaa": "Vobkent tumani"
+  },
+  {
+    "code": "BU-215",
+    "parent_code": "UZ-BU",
+    "name_uz": "G‘ijduvon tumani",
+    "name_uz_cyril": "Ғиждувон тумани",
+    "name_ru": "Гиждуванский район",
+    "name_kaa": "G‘ijduvon tumani"
+  },
+  {
+    "code": "BU-219",
+    "parent_code": "UZ-BU",
+    "name_uz": "Kogon tumani",
+    "name_uz_cyril": "Когон тумани",
+    "name_ru": "Каганский район",
+    "name_kaa": "Kogon tumani"
+  },
+  {
+    "code": "BU-230",
+    "parent_code": "UZ-BU",
+    "name_uz": "Qorako‘l tumani",
+    "name_uz_cyril": "Қоракўл тумани",
+    "name_ru": "Каракульский район",
+    "name_kaa": "Qorako‘l tumani"
+  },
+  {
+    "code": "BU-232",
+    "parent_code": "UZ-BU",
+    "name_uz": "Qorovulbozor tumani",
+    "name_uz_cyril": "Қоровулбозор тумани",
+    "name_ru": "Караулбазарский район",
+    "name_kaa": "Qorovulbozor tumani"
+  },
+  {
+    "code": "BU-240",
+    "parent_code": "UZ-BU",
+    "name_uz": "Peshku tumani",
+    "name_uz_cyril": "Пешку тумани",
+    "name_ru": "Пешкунский район",
+    "name_kaa": "Peshku tumani"
+  },
+  {
+    "code": "BU-242",
+    "parent_code": "UZ-BU",
+    "name_uz": "Romitan tumani",
+    "name_uz_cyril": "Ромитан тумани",
+    "name_ru": "Ромитанский район",
+    "name_kaa": "Romitan tumani"
+  },
+  {
+    "code": "BU-246",
+    "parent_code": "UZ-BU",
+    "name_uz": "Jondor tumani",
+    "name_uz_cyril": "Жондор тумани",
+    "name_ru": "Жондоpский район",
+    "name_kaa": "Jondor tumani"
+  },
+  {
+    "code": "BU-258",
+    "parent_code": "UZ-BU",
+    "name_uz": "Shofirkon tumani",
+    "name_uz_cyril": "Шофиркон тумани",
+    "name_ru": "Шафирканский район",
+    "name_kaa": "Shofirkon tumani"
+  },
+  {
+    "code": "BU-259",
+    "parent_code": "UZ-BU",
+    "name_uz": "F.xo‘jayev tumani",
+    "name_uz_cyril": "F.xo‘jayev tumani",
+    "name_ru": "F.xo‘jayev tumani",
+    "name_kaa": "F.xo‘jayev tumani"
+  },
+  {
+    "code": "BU-260",
+    "parent_code": "UZ-BU",
+    "name_uz": "To‘qimachi tumani",
+    "name_uz_cyril": "To‘qimachi tumani",
+    "name_ru": "To‘qimachi tumani",
+    "name_kaa": "To‘qimachi tumani"
+  },
+  {
+    "code": "BU-401",
+    "parent_code": "UZ-BU",
+    "name_uz": "Buxoro shahri",
+    "name_uz_cyril": "Бухоро шаҳри",
+    "name_ru": "Бухара",
+    "name_kaa": "Buxoro shahri"
+  },
+  {
+    "code": "BU-403",
+    "parent_code": "UZ-BU",
+    "name_uz": "Kogon shahri",
+    "name_uz_cyril": "Когон шаҳри",
+    "name_ru": "Каган",
+    "name_kaa": "Kogon shahri"
+  },
+  {
+    "code": "BU-404",
+    "parent_code": "UZ-BU",
+    "name_uz": "G‘ijduvon shahri",
+    "name_uz_cyril": "G‘ijduvon shahri",
+    "name_ru": "G‘ijduvon shahri",
+    "name_kaa": "G‘ijduvon shahri"
+  },
+  {
+    "code": "BU-405",
+    "parent_code": "UZ-BU",
+    "name_uz": "Gazli shahri",
+    "name_uz_cyril": "Gazli shahri",
+    "name_ru": "Gazli shahri",
+    "name_kaa": "Gazli shahri"
+  },
+  {
+    "code": "FA-203",
+    "parent_code": "UZ-FA",
+    "name_uz": "Oltiariq tumani",
+    "name_uz_cyril": "Олтиариқ тумани",
+    "name_ru": "Алтыарыкский район",
+    "name_kaa": "Oltiariq tumani"
+  },
+  {
+    "code": "FA-206",
+    "parent_code": "UZ-FA",
+    "name_uz": "Qo‘shtepa tumani",
+    "name_uz_cyril": "Қўштепа тумани",
+    "name_ru": "Куштепинский район",
+    "name_kaa": "Qo‘shtepa tumani"
+  },
+  {
+    "code": "FA-209",
+    "parent_code": "UZ-FA",
+    "name_uz": "Bag‘dod tumani",
+    "name_uz_cyril": "Бағдод тумани",
+    "name_ru": "Багдадский район",
+    "name_kaa": "Bag‘dod tumani"
+  },
+  {
+    "code": "FA-212",
+    "parent_code": "UZ-FA",
+    "name_uz": "Buvayda tumani",
+    "name_uz_cyril": "Бувайда тумани",
+    "name_ru": "Бувайдинский район",
+    "name_kaa": "Buvayda tumani"
+  },
+  {
+    "code": "FA-215",
+    "parent_code": "UZ-FA",
+    "name_uz": "Beshariq tumani",
+    "name_uz_cyril": "Бешариқ тумани",
+    "name_ru": "Бешарыкский район",
+    "name_kaa": "Beshariq tumani"
+  },
+  {
+    "code": "FA-218",
+    "parent_code": "UZ-FA",
+    "name_uz": "Quva tumani",
+    "name_uz_cyril": "Қува тумани",
+    "name_ru": "Кувинский район",
+    "name_kaa": "Quva tumani"
+  },
+  {
+    "code": "FA-221",
+    "parent_code": "UZ-FA",
+    "name_uz": "Uchko‘prik tumani",
+    "name_uz_cyril": "Учкўприк тумани",
+    "name_ru": "Учкуприкский район",
+    "name_kaa": "Uchko‘prik tumani"
+  },
+  {
+    "code": "FA-224",
+    "parent_code": "UZ-FA",
+    "name_uz": "Rishton tumani",
+    "name_uz_cyril": "Риштон тумани",
+    "name_ru": "Риштанский район",
+    "name_kaa": "Rishton tumani"
+  },
+  {
+    "code": "FA-226",
+    "parent_code": "UZ-FA",
+    "name_uz": "So‘x tumani",
+    "name_uz_cyril": "Сўх тумани",
+    "name_ru": "Сохский район",
+    "name_kaa": "So‘x tumani"
+  },
+  {
+    "code": "FA-227",
+    "parent_code": "UZ-FA",
+    "name_uz": "Toshloq tumani",
+    "name_uz_cyril": "Тошлоқ тумани",
+    "name_ru": "Ташлакский район",
+    "name_kaa": "Toshloq tumani"
+  },
+  {
+    "code": "FA-230",
+    "parent_code": "UZ-FA",
+    "name_uz": "O‘zbekiston tumani",
+    "name_uz_cyril": "Ўзбекистон тумани",
+    "name_ru": "Узбекистанский район",
+    "name_kaa": "O‘zbekiston tumani"
+  },
+  {
+    "code": "FA-233",
+    "parent_code": "UZ-FA",
+    "name_uz": "Farg‘ona tumani",
+    "name_uz_cyril": "Фарғона тумани",
+    "name_ru": "Ферганский район",
+    "name_kaa": "Farg‘ona tumani"
+  },
+  {
+    "code": "FA-236",
+    "parent_code": "UZ-FA",
+    "name_uz": "Dang‘ara tumani",
+    "name_uz_cyril": "Данғара тумани",
+    "name_ru": "Дангаринский район",
+    "name_kaa": "Dang‘ara tumani"
+  },
+  {
+    "code": "FA-238",
+    "parent_code": "UZ-FA",
+    "name_uz": "Furqat tumani",
+    "name_uz_cyril": "Фурқат тумани",
+    "name_ru": "Фуркатский район",
+    "name_kaa": "Furqat tumani"
+  },
+  {
+    "code": "FA-242",
+    "parent_code": "UZ-FA",
+    "name_uz": "Yozyovon tumani",
+    "name_uz_cyril": "Ёзёвон тумани",
+    "name_ru": "Язъяванский район",
+    "name_kaa": "Yozyovon tumani"
+  },
+  {
+    "code": "FA-243",
+    "parent_code": "UZ-FA",
+    "name_uz": "Kirguli tumani",
+    "name_uz_cyril": "Kirguli tumani",
+    "name_ru": "Kirguli tumani",
+    "name_kaa": "Kirguli tumani"
+  },
+  {
+    "code": "FA-244",
+    "parent_code": "UZ-FA",
+    "name_uz": "Oxunboboyev tumani",
+    "name_uz_cyril": "Oxunboboyev tumani",
+    "name_ru": "Oxunboboyev tumani",
+    "name_kaa": "Oxunboboyev tumani"
+  },
+  {
+    "code": "FA-401",
+    "parent_code": "UZ-FA",
+    "name_uz": "Farg‘ona shahri",
+    "name_uz_cyril": "Фарғона шаҳри",
+    "name_ru": "Фергана",
+    "name_kaa": "Farg‘ona shahri"
+  },
+  {
+    "code": "FA-405",
+    "parent_code": "UZ-FA",
+    "name_uz": "Qo‘qon shahri",
+    "name_uz_cyril": "Қўқон шаҳри",
+    "name_ru": "Коканд",
+    "name_kaa": "Qo‘qon shahri"
+  },
+  {
+    "code": "FA-408",
+    "parent_code": "UZ-FA",
+    "name_uz": "Quvasoy shahri",
+    "name_uz_cyril": "Қувасой шаҳри",
+    "name_ru": "Кувасай",
+    "name_kaa": "Quvasoy shahri"
+  },
+  {
+    "code": "FA-412",
+    "parent_code": "UZ-FA",
+    "name_uz": "Marg‘ilon shahri",
+    "name_uz_cyril": "Марғилон шаҳри",
+    "name_ru": "Маpгилан",
+    "name_kaa": "Marg‘ilon shahri"
+  },
+  {
+    "code": "FA-413",
+    "parent_code": "UZ-FA",
+    "name_uz": "Kirguli shahri",
+    "name_uz_cyril": "Kirguli shahri",
+    "name_ru": "Kirguli shahri",
+    "name_kaa": "Kirguli shahri"
+  },
+  {
+    "code": "FA-414",
+    "parent_code": "UZ-FA",
+    "name_uz": "Quva shahri",
+    "name_uz_cyril": "Quva shahri",
+    "name_ru": "Quva shahri",
+    "name_kaa": "Quva shahri"
+  },
+  {
+    "code": "JI-201",
+    "parent_code": "UZ-JI",
+    "name_uz": "Arnasoy tumani",
+    "name_uz_cyril": "Арнасой тумани",
+    "name_ru": "Арнасайский район",
+    "name_kaa": "Arnasoy tumani"
+  },
+  {
+    "code": "JI-204",
+    "parent_code": "UZ-JI",
+    "name_uz": "Baxmal tumani",
+    "name_uz_cyril": "Бахмал тумани",
+    "name_ru": "Бахмальский район",
+    "name_kaa": "Baxmal tumani"
+  },
+  {
+    "code": "JI-209",
+    "parent_code": "UZ-JI",
+    "name_uz": "G‘allaorol tumani",
+    "name_uz_cyril": "Ғаллаорол тумани",
+    "name_ru": "Галляаральский район",
+    "name_kaa": "G‘allaorol tumani"
+  },
+  {
+    "code": "JI-212",
+    "parent_code": "UZ-JI",
+    "name_uz": "Sharof rashidov tumani",
+    "name_uz_cyril": "Шароф рашидов тумани",
+    "name_ru": "Шароф рашидовский район",
+    "name_kaa": "Sharof rashidov tumani"
+  },
+  {
+    "code": "JI-215",
+    "parent_code": "UZ-JI",
+    "name_uz": "Do‘stlik tumani",
+    "name_uz_cyril": "Дўстлик тумани",
+    "name_ru": "Дустликский район",
+    "name_kaa": "Do‘stlik tumani"
+  },
+  {
+    "code": "JI-218",
+    "parent_code": "UZ-JI",
+    "name_uz": "Zomin tumani",
+    "name_uz_cyril": "Зомин тумани",
+    "name_ru": "Зааминский район",
+    "name_kaa": "Zomin tumani"
+  },
+  {
+    "code": "JI-220",
+    "parent_code": "UZ-JI",
+    "name_uz": "Zarbdor tumani",
+    "name_uz_cyril": "Зарбдор тумани",
+    "name_ru": "Зарбдарский район",
+    "name_kaa": "Zarbdor tumani"
+  },
+  {
+    "code": "JI-223",
+    "parent_code": "UZ-JI",
+    "name_uz": "Mirzacho‘l tumani",
+    "name_uz_cyril": "Мирзачўл тумани",
+    "name_ru": "Мирзачульский район",
+    "name_kaa": "Mirzacho‘l tumani"
+  },
+  {
+    "code": "JI-225",
+    "parent_code": "UZ-JI",
+    "name_uz": "Zafarobod tumani",
+    "name_uz_cyril": "Зафаробод тумани",
+    "name_ru": "Зафарабадский район",
+    "name_kaa": "Zafarobod tumani"
+  },
+  {
+    "code": "JI-228",
+    "parent_code": "UZ-JI",
+    "name_uz": "Paxtakor tumani",
+    "name_uz_cyril": "Пахтакор тумани",
+    "name_ru": "Пахтакорский район",
+    "name_kaa": "Paxtakor tumani"
+  },
+  {
+    "code": "JI-235",
+    "parent_code": "UZ-JI",
+    "name_uz": "Forish tumani",
+    "name_uz_cyril": "Фориш тумани",
+    "name_ru": "Фаришский район",
+    "name_kaa": "Forish tumani"
+  },
+  {
+    "code": "JI-237",
+    "parent_code": "UZ-JI",
+    "name_uz": "Yangiobod tumani",
+    "name_uz_cyril": "Янгиобод тумани",
+    "name_ru": "Янгиободский район",
+    "name_kaa": "Yangiobod tumani"
+  },
+  {
+    "code": "JI-238",
+    "parent_code": "UZ-JI",
+    "name_uz": "Jizzax tumani",
+    "name_uz_cyril": "Jizzax tumani",
+    "name_ru": "Jizzax tumani",
+    "name_kaa": "Jizzax tumani"
+  },
+  {
+    "code": "JI-401",
+    "parent_code": "UZ-JI",
+    "name_uz": "Jizzax shahri",
+    "name_uz_cyril": "Жиззах шаҳри",
+    "name_ru": "Джизак",
+    "name_kaa": "Jizzax shahri"
+  },
+  {
+    "code": "NG-0",
+    "parent_code": "UZ-NG",
+    "name_uz": "Davlatobod",
+    "name_uz_cyril": "Давлатобод",
+    "name_ru": "Давлатобод",
+    "name_kaa": "Davlatobod"
+  },
+  {
+    "code": "NG-00",
+    "parent_code": "UZ-NG",
+    "name_uz": "Yangi namangan",
+    "name_uz_cyril": "Янги наманган",
+    "name_ru": "Янги наманган",
+    "name_kaa": "Yangi namangan"
+  },
+  {
+    "code": "NG-204",
+    "parent_code": "UZ-NG",
+    "name_uz": "Mingbuloq tumani",
+    "name_uz_cyril": "Мингбулоқ тумани",
+    "name_ru": "Мингбулакский pайон",
+    "name_kaa": "Mingbuloq tumani"
+  },
+  {
+    "code": "NG-207",
+    "parent_code": "UZ-NG",
+    "name_uz": "Kosonsoy tumani",
+    "name_uz_cyril": "Косонсой тумани",
+    "name_ru": "Касансайский район",
+    "name_kaa": "Kosonsoy tumani"
+  },
+  {
+    "code": "NG-212",
+    "parent_code": "UZ-NG",
+    "name_uz": "Namangan tumani",
+    "name_uz_cyril": "Наманган тумани",
+    "name_ru": "Наманганский район",
+    "name_kaa": "Namangan tumani"
+  },
+  {
+    "code": "NG-216",
+    "parent_code": "UZ-NG",
+    "name_uz": "Norin tumani",
+    "name_uz_cyril": "Норин тумани",
+    "name_ru": "Нарынский район",
+    "name_kaa": "Norin tumani"
+  },
+  {
+    "code": "NG-219",
+    "parent_code": "UZ-NG",
+    "name_uz": "Pop tumani",
+    "name_uz_cyril": "Поп тумани",
+    "name_ru": "Папский район",
+    "name_kaa": "Pop tumani"
+  },
+  {
+    "code": "NG-224",
+    "parent_code": "UZ-NG",
+    "name_uz": "To‘raqo‘rg‘on tumani",
+    "name_uz_cyril": "Тўрақўрғон тумани",
+    "name_ru": "Туракурганский район",
+    "name_kaa": "To‘raqo‘rg‘on tumani"
+  },
+  {
+    "code": "NG-229",
+    "parent_code": "UZ-NG",
+    "name_uz": "Uychi tumani",
+    "name_uz_cyril": "Уйчи тумани",
+    "name_ru": "Уйчинский район",
+    "name_kaa": "Uychi tumani"
+  },
+  {
+    "code": "NG-234",
+    "parent_code": "UZ-NG",
+    "name_uz": "Uchqo‘rg‘on tumani",
+    "name_uz_cyril": "Учқўрғон тумани",
+    "name_ru": "Учкурганский район",
+    "name_kaa": "Uchqo‘rg‘on tumani"
+  },
+  {
+    "code": "NG-236",
+    "parent_code": "UZ-NG",
+    "name_uz": "Chortoq tumani",
+    "name_uz_cyril": "Чортоқ тумани",
+    "name_ru": "Чартакский район",
+    "name_kaa": "Chortoq tumani"
+  },
+  {
+    "code": "NG-237",
+    "parent_code": "UZ-NG",
+    "name_uz": "Chust tumani",
+    "name_uz_cyril": "Чуст тумани",
+    "name_ru": "Чустский район",
+    "name_kaa": "Chust tumani"
+  },
+  {
+    "code": "NG-242",
+    "parent_code": "UZ-NG",
+    "name_uz": "Yangiqo‘rg‘on tumani",
+    "name_uz_cyril": "Янгиқўрғон тумани",
+    "name_ru": "Янгикурганский район",
+    "name_kaa": "Yangiqo‘rg‘on tumani"
+  },
+  {
+    "code": "NG-243",
+    "parent_code": "UZ-NG",
+    "name_uz": "Davlatobod tumani",
+    "name_uz_cyril": "Davlatobod tumani",
+    "name_ru": "Davlatobod tumani",
+    "name_kaa": "Davlatobod tumani"
+  },
+  {
+    "code": "NG-244",
+    "parent_code": "UZ-NG",
+    "name_uz": "Yangi namangan tumani",
+    "name_uz_cyril": "Yangi namangan tumani",
+    "name_ru": "Yangi namangan tumani",
+    "name_kaa": "Yangi namangan tumani"
+  },
+  {
+    "code": "NG-401",
+    "parent_code": "UZ-NG",
+    "name_uz": "Namangan shahri",
+    "name_uz_cyril": "Наманган шаҳри",
+    "name_ru": "Наманган",
+    "name_kaa": "Namangan shahri"
+  },
+  {
+    "code": "NG-402",
+    "parent_code": "UZ-NG",
+    "name_uz": "Chortoq shahri",
+    "name_uz_cyril": "Chortoq shahri",
+    "name_ru": "Chortoq shahri",
+    "name_kaa": "Chortoq shahri"
+  },
+  {
+    "code": "NG-403",
+    "parent_code": "UZ-NG",
+    "name_uz": "Chust shahri",
+    "name_uz_cyril": "Chust shahri",
+    "name_ru": "Chust shahri",
+    "name_kaa": "Chust shahri"
+  },
+  {
+    "code": "NG-404",
+    "parent_code": "UZ-NG",
+    "name_uz": "Kosonsoy shahri",
+    "name_uz_cyril": "Kosonsoy shahri",
+    "name_ru": "Kosonsoy shahri",
+    "name_kaa": "Kosonsoy shahri"
+  },
+  {
+    "code": "NG-405",
+    "parent_code": "UZ-NG",
+    "name_uz": "Uchqo‘rg‘on shahri",
+    "name_uz_cyril": "Uchqo‘rg‘on shahri",
+    "name_ru": "Uchqo‘rg‘on shahri",
+    "name_kaa": "Uchqo‘rg‘on shahri"
+  },
+  {
+    "code": "NG-406",
+    "parent_code": "UZ-NG",
+    "name_uz": "Xaqqulobod shahri",
+    "name_uz_cyril": "Xaqqulobod shahri",
+    "name_ru": "Xaqqulobod shahri",
+    "name_kaa": "Xaqqulobod shahri"
+  },
+  {
+    "code": "NW-211",
+    "parent_code": "UZ-NW",
+    "name_uz": "Konimex tumani",
+    "name_uz_cyril": "Конимех тумани",
+    "name_ru": "Канимехский район",
+    "name_kaa": "Konimex tumani"
+  },
+  {
+    "code": "NW-216",
+    "parent_code": "UZ-NW",
+    "name_uz": "Qiziltepa tumani",
+    "name_uz_cyril": "Қизилтепа тумани",
+    "name_ru": "Кызылтепинский район",
+    "name_kaa": "Qiziltepa tumani"
+  },
+  {
+    "code": "NW-230",
+    "parent_code": "UZ-NW",
+    "name_uz": "Navbahor tumani",
+    "name_uz_cyril": "Навбаҳор тумани",
+    "name_ru": "Навбахорский район",
+    "name_kaa": "Navbahor tumani"
+  },
+  {
+    "code": "NW-234",
+    "parent_code": "UZ-NW",
+    "name_uz": "Karmana tumani",
+    "name_uz_cyril": "Кармана тумани",
+    "name_ru": "Карманинский район",
+    "name_kaa": "Karmana tumani"
+  },
+  {
+    "code": "NW-238",
+    "parent_code": "UZ-NW",
+    "name_uz": "Nurota tumani",
+    "name_uz_cyril": "Нурота тумани",
+    "name_ru": "Нуратинский район",
+    "name_kaa": "Nurota tumani"
+  },
+  {
+    "code": "NW-244",
+    "parent_code": "UZ-NW",
+    "name_uz": "Tomdi tumani",
+    "name_uz_cyril": "Томди тумани",
+    "name_ru": "Тамдынский район",
+    "name_kaa": "Tomdi tumani"
+  },
+  {
+    "code": "NW-248",
+    "parent_code": "UZ-NW",
+    "name_uz": "Uchquduq tumani",
+    "name_uz_cyril": "Учқудуқ тумани",
+    "name_ru": "Учкудукский район",
+    "name_kaa": "Uchquduq tumani"
+  },
+  {
+    "code": "NW-251",
+    "parent_code": "UZ-NW",
+    "name_uz": "Xatirchi tumani",
+    "name_uz_cyril": "Хатирчи тумани",
+    "name_ru": "Хатырчинский район",
+    "name_kaa": "Xatirchi tumani"
+  },
+  {
+    "code": "NW-252",
+    "parent_code": "UZ-NW",
+    "name_uz": "Navoiy tumani",
+    "name_uz_cyril": "Navoiy tumani",
+    "name_ru": "Navoiy tumani",
+    "name_kaa": "Navoiy tumani"
+  },
+  {
+    "code": "NW-401",
+    "parent_code": "UZ-NW",
+    "name_uz": "Navoiy shahri",
+    "name_uz_cyril": "Навоий шаҳри",
+    "name_ru": "Навои",
+    "name_kaa": "Navoiy shahri"
+  },
+  {
+    "code": "NW-408",
+    "parent_code": "UZ-NW",
+    "name_uz": "Zarafshon shahri",
+    "name_uz_cyril": "Зарафшон шаҳри",
+    "name_ru": "Заpафшан",
+    "name_kaa": "Zarafshon shahri"
+  },
+  {
+    "code": "NW-412",
+    "parent_code": "UZ-NW",
+    "name_uz": "G‘ozg‘on shahar",
+    "name_uz_cyril": "Ғозғон шаҳар",
+    "name_ru": "Газган",
+    "name_kaa": "G‘ozg‘on shahar"
+  },
+  {
+    "code": "NW-413",
+    "parent_code": "UZ-NW",
+    "name_uz": "Uchquduq shahri",
+    "name_uz_cyril": "Uchquduq shahri",
+    "name_ru": "Uchquduq shahri",
+    "name_kaa": "Uchquduq shahri"
+  },
+  {
+    "code": "QA-207",
+    "parent_code": "UZ-QA",
+    "name_uz": "G‘uzor tumani",
+    "name_uz_cyril": "Ғузор тумани",
+    "name_ru": "Гузарский район",
+    "name_kaa": "G‘uzor tumani"
+  },
+  {
+    "code": "QA-212",
+    "parent_code": "UZ-QA",
+    "name_uz": "Dexqonobod tumani",
+    "name_uz_cyril": "Дехқонобод тумани",
+    "name_ru": "Дехканабадский район",
+    "name_kaa": "Dexqonobod tumani"
+  },
+  {
+    "code": "QA-220",
+    "parent_code": "UZ-QA",
+    "name_uz": "Qamashi tumani",
+    "name_uz_cyril": "Қамаши тумани",
+    "name_ru": "Камашинский район",
+    "name_kaa": "Qamashi tumani"
+  },
+  {
+    "code": "QA-224",
+    "parent_code": "UZ-QA",
+    "name_uz": "Qarshi tumani",
+    "name_uz_cyril": "Қарши тумани",
+    "name_ru": "Каршинский район",
+    "name_kaa": "Qarshi tumani"
+  },
+  {
+    "code": "QA-229",
+    "parent_code": "UZ-QA",
+    "name_uz": "Koson tumani",
+    "name_uz_cyril": "Косон тумани",
+    "name_ru": "Касанский район",
+    "name_kaa": "Koson tumani"
+  },
+  {
+    "code": "QA-232",
+    "parent_code": "UZ-QA",
+    "name_uz": "Kitob tumani",
+    "name_uz_cyril": "Китоб тумани",
+    "name_ru": "Китабский район",
+    "name_kaa": "Kitob tumani"
+  },
+  {
+    "code": "QA-233",
+    "parent_code": "UZ-QA",
+    "name_uz": "Mirishkor tumani",
+    "name_uz_cyril": "Миришкор тумани",
+    "name_ru": "Миришкорский район",
+    "name_kaa": "Mirishkor tumani"
+  },
+  {
+    "code": "QA-234",
+    "parent_code": "UZ-QA",
+    "name_uz": "Muborak tumani",
+    "name_uz_cyril": "Муборак тумани",
+    "name_ru": "Мубарекский район",
+    "name_kaa": "Muborak tumani"
+  },
+  {
+    "code": "QA-235",
+    "parent_code": "UZ-QA",
+    "name_uz": "Nishon tumani",
+    "name_uz_cyril": "Нишон тумани",
+    "name_ru": "Нишанский район",
+    "name_kaa": "Nishon tumani"
+  },
+  {
+    "code": "QA-237",
+    "parent_code": "UZ-QA",
+    "name_uz": "Kasbi tumani",
+    "name_uz_cyril": "Касби тумани",
+    "name_ru": "Касбинский район",
+    "name_kaa": "Kasbi tumani"
+  },
+  {
+    "code": "QA-240",
+    "parent_code": "UZ-QA",
+    "name_uz": "Ko'kdala tumani",
+    "name_uz_cyril": "Ko'kdala tumani",
+    "name_ru": "Ko'kdala tumani",
+    "name_kaa": "Ko'kdala tumani"
+  },
+  {
+    "code": "QA-242",
+    "parent_code": "UZ-QA",
+    "name_uz": "Chiroqchi tumani",
+    "name_uz_cyril": "Чироқчи тумани",
+    "name_ru": "Чиракчинский район",
+    "name_kaa": "Chiroqchi tumani"
+  },
+  {
+    "code": "QA-245",
+    "parent_code": "UZ-QA",
+    "name_uz": "Shaxrisabz tumani",
+    "name_uz_cyril": "Шахрисабз тумани",
+    "name_ru": "Шахрисабзский район",
+    "name_kaa": "Shaxrisabz tumani"
+  },
+  {
+    "code": "QA-250",
+    "parent_code": "UZ-QA",
+    "name_uz": "Yakkabog‘ tumani",
+    "name_uz_cyril": "Яккабоғ тумани",
+    "name_ru": "Яккабагский район",
+    "name_kaa": "Yakkabog‘ tumani"
+  },
+  {
+    "code": "QA-251",
+    "parent_code": "UZ-QA",
+    "name_uz": "Baxoriston tumani",
+    "name_uz_cyril": "Baxoriston tumani",
+    "name_ru": "Baxoriston tumani",
+    "name_kaa": "Baxoriston tumani"
+  },
+  {
+    "code": "QA-401",
+    "parent_code": "UZ-QA",
+    "name_uz": "Qarshi shahri",
+    "name_uz_cyril": "Қарши шаҳри",
+    "name_ru": "Карши",
+    "name_kaa": "Qarshi shahri"
+  },
+  {
+    "code": "QA-405",
+    "parent_code": "UZ-QA",
+    "name_uz": "Shaxrisabz shahri",
+    "name_uz_cyril": "Шахрисабз шаҳри",
+    "name_ru": "Шахрисабз",
+    "name_kaa": "Shaxrisabz shahri"
+  },
+  {
+    "code": "QR-204",
+    "parent_code": "UZ-QR",
+    "name_uz": "Amudaryo tumani",
+    "name_uz_cyril": "Амударё тумани",
+    "name_ru": "Амударьинский район",
+    "name_kaa": "Amudaryo tumani"
+  },
+  {
+    "code": "QR-207",
+    "parent_code": "UZ-QR",
+    "name_uz": "Beruniy tumani",
+    "name_uz_cyril": "Беруний тумани",
+    "name_ru": "Берунийский район",
+    "name_kaa": "Beruniy tumani"
+  },
+  {
+    "code": "QR-209",
+    "parent_code": "UZ-QR",
+    "name_uz": "Bozatov tumani",
+    "name_uz_cyril": "Бозатов тумани",
+    "name_ru": "Бозатауский район",
+    "name_kaa": "Bozatov tumani"
+  },
+  {
+    "code": "QR-211",
+    "parent_code": "UZ-QR",
+    "name_uz": "Qorao‘zak tumani",
+    "name_uz_cyril": "Қораўзак тумани",
+    "name_ru": "Караузякский район",
+    "name_kaa": "Qorao‘zak tumani"
+  },
+  {
+    "code": "QR-212",
+    "parent_code": "UZ-QR",
+    "name_uz": "Kegayli tumani",
+    "name_uz_cyril": "Кегайли тумани",
+    "name_ru": "Кегейлийский район",
+    "name_kaa": "Kegayli tumani"
+  },
+  {
+    "code": "QR-215",
+    "parent_code": "UZ-QR",
+    "name_uz": "Qo‘ng‘irot tumani",
+    "name_uz_cyril": "Қўнғирот тумани",
+    "name_ru": "Кунградский район",
+    "name_kaa": "Qo‘ng‘irot tumani"
+  },
+  {
+    "code": "QR-218",
+    "parent_code": "UZ-QR",
+    "name_uz": "Qonliko‘l tumani",
+    "name_uz_cyril": "Қонликўл тумани",
+    "name_ru": "Канлыкульский район",
+    "name_kaa": "Qonliko‘l tumani"
+  },
+  {
+    "code": "QR-222",
+    "parent_code": "UZ-QR",
+    "name_uz": "Mo‘ynoq tumani",
+    "name_uz_cyril": "Мўйноқ тумани",
+    "name_ru": "Муйнакский район",
+    "name_kaa": "Mo‘ynoq tumani"
+  },
+  {
+    "code": "QR-225",
+    "parent_code": "UZ-QR",
+    "name_uz": "Nukus tumani",
+    "name_uz_cyril": "Нукус тумани",
+    "name_ru": "Нукусский район",
+    "name_kaa": "Nukus tumani"
+  },
+  {
+    "code": "QR-228",
+    "parent_code": "UZ-QR",
+    "name_uz": "Taxhiatosh tumani",
+    "name_uz_cyril": "Тахиатош тумани",
+    "name_ru": "Тахиаташский район",
+    "name_kaa": "Taxhiatosh tumani"
+  },
+  {
+    "code": "QR-230",
+    "parent_code": "UZ-QR",
+    "name_uz": "Taxtako‘prik tumani",
+    "name_uz_cyril": "Тахтакўприк тумани",
+    "name_ru": "Тахтакупырский район",
+    "name_kaa": "Taxtako‘prik tumani"
+  },
+  {
+    "code": "QR-233",
+    "parent_code": "UZ-QR",
+    "name_uz": "To‘rtko‘l tumani",
+    "name_uz_cyril": "Тўрткўл тумани",
+    "name_ru": "Турткульский район",
+    "name_kaa": "To‘rtko‘l tumani"
+  },
+  {
+    "code": "QR-236",
+    "parent_code": "UZ-QR",
+    "name_uz": "Xo‘jayli tumani",
+    "name_uz_cyril": "Хўжайли тумани",
+    "name_ru": "Ходжейлийский район",
+    "name_kaa": "Xo‘jayli tumani"
+  },
+  {
+    "code": "QR-240",
+    "parent_code": "UZ-QR",
+    "name_uz": "Chimboy tumani",
+    "name_uz_cyril": "Чимбой тумани",
+    "name_ru": "Чимбайский район",
+    "name_kaa": "Chimboy tumani"
+  },
+  {
+    "code": "QR-243",
+    "parent_code": "UZ-QR",
+    "name_uz": "Shumanay tumani",
+    "name_uz_cyril": "Шуманай тумани",
+    "name_ru": "Шуманайский район",
+    "name_kaa": "Shumanay tumani"
+  },
+  {
+    "code": "QR-250",
+    "parent_code": "UZ-QR",
+    "name_uz": "Ellikqal’a tumani",
+    "name_uz_cyril": "Элликқалъа тумани",
+    "name_ru": "Элликкалинский район",
+    "name_kaa": "Ellikqal’a tumani"
+  },
+  {
+    "code": "QR-401",
+    "parent_code": "UZ-QR",
+    "name_uz": "Nukus shahri",
+    "name_uz_cyril": "Нукус шаҳри",
+    "name_ru": "Нукус",
+    "name_kaa": "Nukus shahri"
+  },
+  {
+    "code": "QR-402",
+    "parent_code": "UZ-QR",
+    "name_uz": "Beruniy shahri",
+    "name_uz_cyril": "Beruniy shahri",
+    "name_ru": "Beruniy shahri",
+    "name_kaa": "Beruniy shahri"
+  },
+  {
+    "code": "QR-403",
+    "parent_code": "UZ-QR",
+    "name_uz": "Chimboy shahri",
+    "name_uz_cyril": "Chimboy shahri",
+    "name_ru": "Chimboy shahri",
+    "name_kaa": "Chimboy shahri"
+  },
+  {
+    "code": "QR-404",
+    "parent_code": "UZ-QR",
+    "name_uz": "Kungirot shahri",
+    "name_uz_cyril": "Kungirot shahri",
+    "name_ru": "Kungirot shahri",
+    "name_kaa": "Kungirot shahri"
+  },
+  {
+    "code": "QR-405",
+    "parent_code": "UZ-QR",
+    "name_uz": "Takiyatosh shahri",
+    "name_uz_cyril": "Takiyatosh shahri",
+    "name_ru": "Takiyatosh shahri",
+    "name_kaa": "Takiyatosh shahri"
+  },
+  {
+    "code": "QR-406",
+    "parent_code": "UZ-QR",
+    "name_uz": "To‘rtko‘l shahri",
+    "name_uz_cyril": "To‘rtko‘l shahri",
+    "name_ru": "To‘rtko‘l shahri",
+    "name_kaa": "To‘rtko‘l shahri"
+  },
+  {
+    "code": "QR-407",
+    "parent_code": "UZ-QR",
+    "name_uz": "Xojeli shahri",
+    "name_uz_cyril": "Xojeli shahri",
+    "name_ru": "Xojeli shahri",
+    "name_kaa": "Xojeli shahri"
+  },
+  {
+    "code": "SA-203",
+    "parent_code": "UZ-SA",
+    "name_uz": "Oqdaryo tumani",
+    "name_uz_cyril": "Оқдарё тумани",
+    "name_ru": "Акдарьинский район",
+    "name_kaa": "Oqdaryo tumani"
+  },
+  {
+    "code": "SA-206",
+    "parent_code": "UZ-SA",
+    "name_uz": "Bulung‘ur tumani",
+    "name_uz_cyril": "Булунғур тумани",
+    "name_ru": "Булунгурский район",
+    "name_kaa": "Bulung‘ur tumani"
+  },
+  {
+    "code": "SA-209",
+    "parent_code": "UZ-SA",
+    "name_uz": "Jomboy tumani",
+    "name_uz_cyril": "Жомбой тумани",
+    "name_ru": "Джамбайский район",
+    "name_kaa": "Jomboy tumani"
+  },
+  {
+    "code": "SA-212",
+    "parent_code": "UZ-SA",
+    "name_uz": "Ishtixon tumani",
+    "name_uz_cyril": "Иштихон тумани",
+    "name_ru": "Иштыханский район",
+    "name_kaa": "Ishtixon tumani"
+  },
+  {
+    "code": "SA-215",
+    "parent_code": "UZ-SA",
+    "name_uz": "Kattaqo‘rg‘on tumani",
+    "name_uz_cyril": "Каттақўрғон тумани",
+    "name_ru": "Каттакурганский район",
+    "name_kaa": "Kattaqo‘rg‘on tumani"
+  },
+  {
+    "code": "SA-216",
+    "parent_code": "UZ-SA",
+    "name_uz": "Qo‘shrabod tumani",
+    "name_uz_cyril": "Қўшрабод тумани",
+    "name_ru": "Кошрабадский район",
+    "name_kaa": "Qo‘shrabod tumani"
+  },
+  {
+    "code": "SA-218",
+    "parent_code": "UZ-SA",
+    "name_uz": "Narpay tumani",
+    "name_uz_cyril": "Нарпай тумани",
+    "name_ru": "Нарпайский район",
+    "name_kaa": "Narpay tumani"
+  },
+  {
+    "code": "SA-224",
+    "parent_code": "UZ-SA",
+    "name_uz": "Payariq tumani",
+    "name_uz_cyril": "Паяриқ тумани",
+    "name_ru": "Пайарыкский район",
+    "name_kaa": "Payariq tumani"
+  },
+  {
+    "code": "SA-227",
+    "parent_code": "UZ-SA",
+    "name_uz": "Pastdarg‘om tumani",
+    "name_uz_cyril": "Пастдарғом тумани",
+    "name_ru": "Пастдаргомский район",
+    "name_kaa": "Pastdarg‘om tumani"
+  },
+  {
+    "code": "SA-230",
+    "parent_code": "UZ-SA",
+    "name_uz": "Paxtachi tumani",
+    "name_uz_cyril": "Пахтачи тумани",
+    "name_ru": "Пахтачийский район",
+    "name_kaa": "Paxtachi tumani"
+  },
+  {
+    "code": "SA-233",
+    "parent_code": "UZ-SA",
+    "name_uz": "Samarqand tumani",
+    "name_uz_cyril": "Самарқанд тумани",
+    "name_ru": "Самаркандский район",
+    "name_kaa": "Samarqand tumani"
+  },
+  {
+    "code": "SA-235",
+    "parent_code": "UZ-SA",
+    "name_uz": "Nurobod tumani",
+    "name_uz_cyril": "Нуробод тумани",
+    "name_ru": "Нурабадский район",
+    "name_kaa": "Nurobod tumani"
+  },
+  {
+    "code": "SA-236",
+    "parent_code": "UZ-SA",
+    "name_uz": "Urgut tumani",
+    "name_uz_cyril": "Ургут тумани",
+    "name_ru": "Ургутский район",
+    "name_kaa": "Urgut tumani"
+  },
+  {
+    "code": "SA-238",
+    "parent_code": "UZ-SA",
+    "name_uz": "Toyloq tumani",
+    "name_uz_cyril": "Тойлоқ тумани",
+    "name_ru": "Тайлякский район",
+    "name_kaa": "Toyloq tumani"
+  },
+  {
+    "code": "SA-239",
+    "parent_code": "UZ-SA",
+    "name_uz": "Bog‘ishamol tumani",
+    "name_uz_cyril": "Bog‘ishamol tumani",
+    "name_ru": "Bog‘ishamol tumani",
+    "name_kaa": "Bog‘ishamol tumani"
+  },
+  {
+    "code": "SA-240",
+    "parent_code": "UZ-SA",
+    "name_uz": "Chelak tumani",
+    "name_uz_cyril": "Chelak tumani",
+    "name_ru": "Chelak tumani",
+    "name_kaa": "Chelak tumani"
+  },
+  {
+    "code": "SA-241",
+    "parent_code": "UZ-SA",
+    "name_uz": "Go‘zalkent tumani",
+    "name_uz_cyril": "Go‘zalkent tumani",
+    "name_ru": "Go‘zalkent tumani",
+    "name_kaa": "Go‘zalkent tumani"
+  },
+  {
+    "code": "SA-242",
+    "parent_code": "UZ-SA",
+    "name_uz": "Siyob tumani",
+    "name_uz_cyril": "Siyob tumani",
+    "name_ru": "Siyob tumani",
+    "name_kaa": "Siyob tumani"
+  },
+  {
+    "code": "SA-243",
+    "parent_code": "UZ-SA",
+    "name_uz": "Temiryo‘l tumani",
+    "name_uz_cyril": "Temiryo‘l tumani",
+    "name_ru": "Temiryo‘l tumani",
+    "name_kaa": "Temiryo‘l tumani"
+  },
+  {
+    "code": "SA-401",
+    "parent_code": "UZ-SA",
+    "name_uz": "Samarqand shahri",
+    "name_uz_cyril": "Самарқанд шаҳри",
+    "name_ru": "Самарканд",
+    "name_kaa": "Samarqand shahri"
+  },
+  {
+    "code": "SA-406",
+    "parent_code": "UZ-SA",
+    "name_uz": "Kattaqo‘rg‘on shahri",
+    "name_uz_cyril": "Каттақўрғон шаҳри",
+    "name_ru": "Каттакурган",
+    "name_kaa": "Kattaqo‘rg‘on shahri"
+  },
+  {
+    "code": "SA-407",
+    "parent_code": "UZ-SA",
+    "name_uz": "Oqtosh shahri",
+    "name_uz_cyril": "Oqtosh shahri",
+    "name_ru": "Oqtosh shahri",
+    "name_kaa": "Oqtosh shahri"
+  },
+  {
+    "code": "SA-408",
+    "parent_code": "UZ-SA",
+    "name_uz": "Urgut shahri",
+    "name_uz_cyril": "Urgut shahri",
+    "name_ru": "Urgut shahri",
+    "name_kaa": "Urgut shahri"
+  },
+  {
+    "code": "SI-206",
+    "parent_code": "UZ-SI",
+    "name_uz": "Oqoltin tumani",
+    "name_uz_cyril": "Оқолтин тумани",
+    "name_ru": "Акалтынский район",
+    "name_kaa": "Oqoltin tumani"
+  },
+  {
+    "code": "SI-212",
+    "parent_code": "UZ-SI",
+    "name_uz": "Boyovut tumani",
+    "name_uz_cyril": "Боёвут тумани",
+    "name_ru": "Баяутский район",
+    "name_kaa": "Boyovut tumani"
+  },
+  {
+    "code": "SI-216",
+    "parent_code": "UZ-SI",
+    "name_uz": "Sayxunobod tumani",
+    "name_uz_cyril": "Сайхунобод тумани",
+    "name_ru": "Сайхунабадский район",
+    "name_kaa": "Sayxunobod tumani"
+  },
+  {
+    "code": "SI-220",
+    "parent_code": "UZ-SI",
+    "name_uz": "Guliston tumani",
+    "name_uz_cyril": "Гулистон тумани",
+    "name_ru": "Гулистанский район",
+    "name_kaa": "Guliston tumani"
+  },
+  {
+    "code": "SI-226",
+    "parent_code": "UZ-SI",
+    "name_uz": "Sardoba tumani",
+    "name_uz_cyril": "Сардоба тумани",
+    "name_ru": "Сардобский район",
+    "name_kaa": "Sardoba tumani"
+  },
+  {
+    "code": "SI-228",
+    "parent_code": "UZ-SI",
+    "name_uz": "Mirzaobod tumani",
+    "name_uz_cyril": "Мирзаобод тумани",
+    "name_ru": "Мирзаабадский район",
+    "name_kaa": "Mirzaobod tumani"
+  },
+  {
+    "code": "SI-231",
+    "parent_code": "UZ-SI",
+    "name_uz": "Sirdaryo tumani",
+    "name_uz_cyril": "Сирдарё тумани",
+    "name_ru": "Сырдарьинский район",
+    "name_kaa": "Sirdaryo tumani"
+  },
+  {
+    "code": "SI-235",
+    "parent_code": "UZ-SI",
+    "name_uz": "Xovos tumani",
+    "name_uz_cyril": "Ховос тумани",
+    "name_ru": "Хавасский район",
+    "name_kaa": "Xovos tumani"
+  },
+  {
+    "code": "SI-236",
+    "parent_code": "UZ-SI",
+    "name_uz": "Mexnatobod tumani",
+    "name_uz_cyril": "Mexnatobod tumani",
+    "name_ru": "Mexnatobod tumani",
+    "name_kaa": "Mexnatobod tumani"
+  },
+  {
+    "code": "SI-401",
+    "parent_code": "UZ-SI",
+    "name_uz": "Guliston shahri",
+    "name_uz_cyril": "Гулистон шаҳри",
+    "name_ru": "Гулистан",
+    "name_kaa": "Guliston shahri"
+  },
+  {
+    "code": "SI-410",
+    "parent_code": "UZ-SI",
+    "name_uz": "Shirin shahri",
+    "name_uz_cyril": "Ширин шаҳри",
+    "name_ru": "Шиpин",
+    "name_kaa": "Shirin shahri"
+  },
+  {
+    "code": "SI-413",
+    "parent_code": "UZ-SI",
+    "name_uz": "Yangiyer shahri",
+    "name_uz_cyril": "Янгиер шаҳри",
+    "name_ru": "Янгиеp",
+    "name_kaa": "Yangiyer shahri"
+  },
+  {
+    "code": "SI-414",
+    "parent_code": "UZ-SI",
+    "name_uz": "Baxt shahri",
+    "name_uz_cyril": "Baxt shahri",
+    "name_ru": "Baxt shahri",
+    "name_kaa": "Baxt shahri"
+  },
+  {
+    "code": "SI-415",
+    "parent_code": "UZ-SI",
+    "name_uz": "Sirdaryo shahri",
+    "name_uz_cyril": "Sirdaryo shahri",
+    "name_ru": "Sirdaryo shahri",
+    "name_kaa": "Sirdaryo shahri"
+  },
+  {
+    "code": "SU-201",
+    "parent_code": "UZ-SU",
+    "name_uz": "Oltinsoy tumani",
+    "name_uz_cyril": "Олтинсой тумани",
+    "name_ru": "Алтынсайский район",
+    "name_kaa": "Oltinsoy tumani"
+  },
+  {
+    "code": "SU-202",
+    "parent_code": "UZ-SU",
+    "name_uz": "Angor tumani",
+    "name_uz_cyril": "Ангор тумани",
+    "name_ru": "Ангорский район",
+    "name_kaa": "Angor tumani"
+  },
+  {
+    "code": "SU-203",
+    "parent_code": "UZ-SU",
+    "name_uz": "Bandixon tumani",
+    "name_uz_cyril": "Бандихон тумани",
+    "name_ru": "Бандихонский район",
+    "name_kaa": "Bandixon tumani"
+  },
+  {
+    "code": "SU-204",
+    "parent_code": "UZ-SU",
+    "name_uz": "Boysun tumani",
+    "name_uz_cyril": "Бойсун тумани",
+    "name_ru": "Байсунский район",
+    "name_kaa": "Boysun tumani"
+  },
+  {
+    "code": "SU-207",
+    "parent_code": "UZ-SU",
+    "name_uz": "Muzrobod tumani",
+    "name_uz_cyril": "Музробод тумани",
+    "name_ru": "Музрабадский район",
+    "name_kaa": "Muzrobod tumani"
+  },
+  {
+    "code": "SU-210",
+    "parent_code": "UZ-SU",
+    "name_uz": "Denov tumani",
+    "name_uz_cyril": "Денов тумани",
+    "name_ru": "Денауский район",
+    "name_kaa": "Denov tumani"
+  },
+  {
+    "code": "SU-212",
+    "parent_code": "UZ-SU",
+    "name_uz": "Jarqo‘rg‘on tumani",
+    "name_uz_cyril": "Жарқўрғон тумани",
+    "name_ru": "Джаркурганский район",
+    "name_kaa": "Jarqo‘rg‘on tumani"
+  },
+  {
+    "code": "SU-214",
+    "parent_code": "UZ-SU",
+    "name_uz": "Qumqo‘rg‘on tumani",
+    "name_uz_cyril": "Қумқўрғон тумани",
+    "name_ru": "Кумкурганский район",
+    "name_kaa": "Qumqo‘rg‘on tumani"
+  },
+  {
+    "code": "SU-215",
+    "parent_code": "UZ-SU",
+    "name_uz": "Qiziriq tumani",
+    "name_uz_cyril": "Қизириқ тумани",
+    "name_ru": "Кизирикский район",
+    "name_kaa": "Qiziriq tumani"
+  },
+  {
+    "code": "SU-217",
+    "parent_code": "UZ-SU",
+    "name_uz": "Sariosiyo tumani",
+    "name_uz_cyril": "Сариосиё тумани",
+    "name_ru": "Сариасийский район",
+    "name_kaa": "Sariosiyo tumani"
+  },
+  {
+    "code": "SU-220",
+    "parent_code": "UZ-SU",
+    "name_uz": "Termiz tumani",
+    "name_uz_cyril": "Термиз тумани",
+    "name_ru": "Термезский район",
+    "name_kaa": "Termiz tumani"
+  },
+  {
+    "code": "SU-221",
+    "parent_code": "UZ-SU",
+    "name_uz": "Uzun tumani",
+    "name_uz_cyril": "Узун тумани",
+    "name_ru": "Узунский район",
+    "name_kaa": "Uzun tumani"
+  },
+  {
+    "code": "SU-223",
+    "parent_code": "UZ-SU",
+    "name_uz": "Sherobod tumani",
+    "name_uz_cyril": "Шеробод тумани",
+    "name_ru": "Шерабадский район",
+    "name_kaa": "Sherobod tumani"
+  },
+  {
+    "code": "SU-226",
+    "parent_code": "UZ-SU",
+    "name_uz": "Sho‘rchi tumani",
+    "name_uz_cyril": "Шўрчи тумани",
+    "name_ru": "Шурчинский район",
+    "name_kaa": "Sho‘rchi tumani"
+  },
+  {
+    "code": "SU-227",
+    "parent_code": "UZ-SU",
+    "name_uz": "Sharg‘un tumani",
+    "name_uz_cyril": "Sharg‘un tumani",
+    "name_ru": "Sharg‘un tumani",
+    "name_kaa": "Sharg‘un tumani"
+  },
+  {
+    "code": "SU-401",
+    "parent_code": "UZ-SU",
+    "name_uz": "Termiz shahri",
+    "name_uz_cyril": "Термиз шаҳри",
+    "name_ru": "Термез",
+    "name_kaa": "Termiz shahri"
+  },
+  {
+    "code": "SU-402",
+    "parent_code": "UZ-SU",
+    "name_uz": "Denov shahri",
+    "name_uz_cyril": "Denov shahri",
+    "name_ru": "Denov shahri",
+    "name_kaa": "Denov shahri"
+  },
+  {
+    "code": "TK-262",
+    "parent_code": "UZ-TK",
+    "name_uz": "Uchtepa tumani",
+    "name_uz_cyril": "Учтепа тумани",
+    "name_ru": "Учтепинский район",
+    "name_kaa": "Uchtepa tumani"
+  },
+  {
+    "code": "TK-264",
+    "parent_code": "UZ-TK",
+    "name_uz": "Bektemir tumani",
+    "name_uz_cyril": "Бектемир тумани",
+    "name_ru": "Бектемирский район",
+    "name_kaa": "Bektemir tumani"
+  },
+  {
+    "code": "TK-266",
+    "parent_code": "UZ-TK",
+    "name_uz": "Yunusobod tumani",
+    "name_uz_cyril": "Юнусобод тумани",
+    "name_ru": "Юнусабадский район",
+    "name_kaa": "Yunusobod tumani"
+  },
+  {
+    "code": "TK-269",
+    "parent_code": "UZ-TK",
+    "name_uz": "Mirzo ulug‘bek tumani",
+    "name_uz_cyril": "Мирзо улуғбек тумани",
+    "name_ru": "Мирзо-улугбекский район",
+    "name_kaa": "Mirzo ulug‘bek tumani"
+  },
+  {
+    "code": "TK-273",
+    "parent_code": "UZ-TK",
+    "name_uz": "Mirobod tumani",
+    "name_uz_cyril": "Миробод тумани",
+    "name_ru": "Мирабадский район",
+    "name_kaa": "Mirobod tumani"
+  },
+  {
+    "code": "TK-277",
+    "parent_code": "UZ-TK",
+    "name_uz": "Shayxontoxur tumani",
+    "name_uz_cyril": "Шайхонтохур тумани",
+    "name_ru": "Шайхантахурский район",
+    "name_kaa": "Shayxontoxur tumani"
+  },
+  {
+    "code": "TK-280",
+    "parent_code": "UZ-TK",
+    "name_uz": "Olmazor tumani",
+    "name_uz_cyril": "Олмазор тумани",
+    "name_ru": "Алмазарский район",
+    "name_kaa": "Olmazor tumani"
+  },
+  {
+    "code": "TK-283",
+    "parent_code": "UZ-TK",
+    "name_uz": "Sergeli tumani",
+    "name_uz_cyril": "Сергели тумани",
+    "name_ru": "Сергелийский район",
+    "name_kaa": "Sergeli tumani"
+  },
+  {
+    "code": "TK-287",
+    "parent_code": "UZ-TK",
+    "name_uz": "Yakkasaroy tumani",
+    "name_uz_cyril": "Яккасарой тумани",
+    "name_ru": "Яккасарайский район",
+    "name_kaa": "Yakkasaroy tumani"
+  },
+  {
+    "code": "TK-290",
+    "parent_code": "UZ-TK",
+    "name_uz": "Yashnobod tumani",
+    "name_uz_cyril": "Яшнобод тумани",
+    "name_ru": "Яшнободский район",
+    "name_kaa": "Yashnobod tumani"
+  },
+  {
+    "code": "TK-292",
+    "parent_code": "UZ-TK",
+    "name_uz": "Yangihayot tumani",
+    "name_uz_cyril": "Янгиҳаёт тумани",
+    "name_ru": "Янгихаётский район",
+    "name_kaa": "Yangihayot tumani"
+  },
+  {
+    "code": "TK-294",
+    "parent_code": "UZ-TK",
+    "name_uz": "Chilonzor tumani",
+    "name_uz_cyril": "Чилонзор тумани",
+    "name_ru": "Чиланзарский район",
+    "name_kaa": "Chilonzor tumani"
+  },
+  {
+    "code": "TO-206",
+    "parent_code": "UZ-TO",
+    "name_uz": "Oqqo‘rg‘on tumani",
+    "name_uz_cyril": "Оққўрғон тумани",
+    "name_ru": "Аккурганский район",
+    "name_kaa": "Oqqo‘rg‘on tumani"
+  },
+  {
+    "code": "TO-212",
+    "parent_code": "UZ-TO",
+    "name_uz": "Ohangaron tumani",
+    "name_uz_cyril": "Оҳангарон тумани",
+    "name_ru": "Ахангаранский район",
+    "name_kaa": "Ohangaron tumani"
+  },
+  {
+    "code": "TO-220",
+    "parent_code": "UZ-TO",
+    "name_uz": "Bekobod tumani",
+    "name_uz_cyril": "Бекобод тумани",
+    "name_ru": "Бекабадский район",
+    "name_kaa": "Bekobod tumani"
+  },
+  {
+    "code": "TO-224",
+    "parent_code": "UZ-TO",
+    "name_uz": "Bo‘stonliq tumani",
+    "name_uz_cyril": "Бўстонлиқ тумани",
+    "name_ru": "Бостанлыкский район",
+    "name_kaa": "Bo‘stonliq tumani"
+  },
+  {
+    "code": "TO-228",
+    "parent_code": "UZ-TO",
+    "name_uz": "Bo‘ka tumani",
+    "name_uz_cyril": "Бўка тумани",
+    "name_ru": "Букинский район",
+    "name_kaa": "Bo‘ka tumani"
+  },
+  {
+    "code": "TO-233",
+    "parent_code": "UZ-TO",
+    "name_uz": "Quyi chirchiq tumani",
+    "name_uz_cyril": "Қуйи чирчиқ тумани",
+    "name_ru": "Куйичирчикский район",
+    "name_kaa": "Quyi chirchiq tumani"
+  },
+  {
+    "code": "TO-237",
+    "parent_code": "UZ-TO",
+    "name_uz": "Zangiota tumani",
+    "name_uz_cyril": "Зангиота тумани",
+    "name_ru": "Зангиатинский район",
+    "name_kaa": "Zangiota tumani"
+  },
+  {
+    "code": "TO-239",
+    "parent_code": "UZ-TO",
+    "name_uz": "Yuqori chirchiq tumani",
+    "name_uz_cyril": "Юқори чирчиқ тумани",
+    "name_ru": "Юкоричирчикский район",
+    "name_kaa": "Yuqori chirchiq tumani"
+  },
+  {
+    "code": "TO-248",
+    "parent_code": "UZ-TO",
+    "name_uz": "Qibray tumani",
+    "name_uz_cyril": "Қибрай тумани",
+    "name_ru": "Кибрайский район",
+    "name_kaa": "Qibray tumani"
+  },
+  {
+    "code": "TO-249",
+    "parent_code": "UZ-TO",
+    "name_uz": "Parkent tumani",
+    "name_uz_cyril": "Паркент тумани",
+    "name_ru": "Паркентский район",
+    "name_kaa": "Parkent tumani"
+  },
+  {
+    "code": "TO-250",
+    "parent_code": "UZ-TO",
+    "name_uz": "Pskent tumani",
+    "name_uz_cyril": "Пскент тумани",
+    "name_ru": "Пскентский район",
+    "name_kaa": "Pskent tumani"
+  },
+  {
+    "code": "TO-253",
+    "parent_code": "UZ-TO",
+    "name_uz": "O‘rta chirchiq tumani",
+    "name_uz_cyril": "Ўрта чирчиқ тумани",
+    "name_ru": "Уртачирчикский район",
+    "name_kaa": "O‘rta chirchiq tumani"
+  },
+  {
+    "code": "TO-256",
+    "parent_code": "UZ-TO",
+    "name_uz": "Chinoz tumani",
+    "name_uz_cyril": "Чиноз тумани",
+    "name_ru": "Чиназский район",
+    "name_kaa": "Chinoz tumani"
+  },
+  {
+    "code": "TO-259",
+    "parent_code": "UZ-TO",
+    "name_uz": "Yangiyo‘l tumani",
+    "name_uz_cyril": "Янгийўл тумани",
+    "name_ru": "Янгиюльский район",
+    "name_kaa": "Yangiyo‘l tumani"
+  },
+  {
+    "code": "TO-265",
+    "parent_code": "UZ-TO",
+    "name_uz": "Toshkent tumani",
+    "name_uz_cyril": "Тошкент тумани",
+    "name_ru": "Ташкентский район",
+    "name_kaa": "Toshkent tumani"
+  },
+  {
+    "code": "TO-401",
+    "parent_code": "UZ-TO",
+    "name_uz": "Nurafshon shaxri",
+    "name_uz_cyril": "Нурафшон шаҳри",
+    "name_ru": "Нурафшон",
+    "name_kaa": "Nurafshon shaxri"
+  },
+  {
+    "code": "TO-404",
+    "parent_code": "UZ-TO",
+    "name_uz": "Olmaliq shahri",
+    "name_uz_cyril": "Олмалиқ шаҳри",
+    "name_ru": "Алмалык",
+    "name_kaa": "Olmaliq shahri"
+  },
+  {
+    "code": "TO-407",
+    "parent_code": "UZ-TO",
+    "name_uz": "Angren shahri",
+    "name_uz_cyril": "Ангрен шаҳри",
+    "name_ru": "Ангрен",
+    "name_kaa": "Angren shahri"
+  },
+  {
+    "code": "TO-413",
+    "parent_code": "UZ-TO",
+    "name_uz": "Bekobod shahri",
+    "name_uz_cyril": "Бекобод шаҳри",
+    "name_ru": "Бекабад",
+    "name_kaa": "Bekobod shahri"
+  },
+  {
+    "code": "TO-415",
+    "parent_code": "UZ-TO",
+    "name_uz": "Oxangaron shaxri",
+    "name_uz_cyril": "Охангарон шаҳри",
+    "name_ru": "Ахангаран",
+    "name_kaa": "Oxangaron shaxri"
+  },
+  {
+    "code": "TO-419",
+    "parent_code": "UZ-TO",
+    "name_uz": "Chirchiq shahri",
+    "name_uz_cyril": "Чирчиқ шаҳри",
+    "name_ru": "Чиpчик",
+    "name_kaa": "Chirchiq shahri"
+  },
+  {
+    "code": "TO-424",
+    "parent_code": "UZ-TO",
+    "name_uz": "Yangiyul shaxri",
+    "name_uz_cyril": "Янгийўл шаҳри",
+    "name_ru": "Янгиюль",
+    "name_kaa": "Yangiyul shaxri"
+  },
+  {
+    "code": "TO-425",
+    "parent_code": "UZ-TO",
+    "name_uz": "Yangiobod shahri",
+    "name_uz_cyril": "Yangiobod shahri",
+    "name_ru": "Yangiobod shahri",
+    "name_kaa": "Yangiobod shahri"
+  },
+  {
+    "code": "XO-204",
+    "parent_code": "UZ-XO",
+    "name_uz": "Bog‘ot tumani",
+    "name_uz_cyril": "Боғот тумани",
+    "name_ru": "Багатский район",
+    "name_kaa": "Bog‘ot tumani"
+  },
+  {
+    "code": "XO-208",
+    "parent_code": "UZ-XO",
+    "name_uz": "Gurlan tumani",
+    "name_uz_cyril": "Гурлан тумани",
+    "name_ru": "Гурленский район",
+    "name_kaa": "Gurlan tumani"
+  },
+  {
+    "code": "XO-212",
+    "parent_code": "UZ-XO",
+    "name_uz": "Qo‘shko‘pir tumani",
+    "name_uz_cyril": "Қўшкўпир тумани",
+    "name_ru": "Кошкупырский район",
+    "name_kaa": "Qo‘shko‘pir tumani"
+  },
+  {
+    "code": "XO-217",
+    "parent_code": "UZ-XO",
+    "name_uz": "Urganch tumani",
+    "name_uz_cyril": "Урганч тумани",
+    "name_ru": "Ургенчский район",
+    "name_kaa": "Urganch tumani"
+  },
+  {
+    "code": "XO-220",
+    "parent_code": "UZ-XO",
+    "name_uz": "Xazorasp tumani",
+    "name_uz_cyril": "Хазорасп тумани",
+    "name_ru": "Хазараспский район",
+    "name_kaa": "Xazorasp tumani"
+  },
+  {
+    "code": "XO-221",
+    "parent_code": "UZ-XO",
+    "name_uz": "Tuproqqal’a tumani",
+    "name_uz_cyril": "Тупроққала тумани",
+    "name_ru": "Тупроккалинский район",
+    "name_kaa": "Tuproqqal’a tumani"
+  },
+  {
+    "code": "XO-223",
+    "parent_code": "UZ-XO",
+    "name_uz": "Xonqa tumani",
+    "name_uz_cyril": "Хонқа тумани",
+    "name_ru": "Ханкинский район",
+    "name_kaa": "Xonqa tumani"
+  },
+  {
+    "code": "XO-226",
+    "parent_code": "UZ-XO",
+    "name_uz": "Xiva tumani",
+    "name_uz_cyril": "Хива тумани",
+    "name_ru": "Хивинский район",
+    "name_kaa": "Xiva tumani"
+  },
+  {
+    "code": "XO-230",
+    "parent_code": "UZ-XO",
+    "name_uz": "Shovot tumani",
+    "name_uz_cyril": "Шовот тумани",
+    "name_ru": "Шаватский район",
+    "name_kaa": "Shovot tumani"
+  },
+  {
+    "code": "XO-233",
+    "parent_code": "UZ-XO",
+    "name_uz": "Yangiariq tumani",
+    "name_uz_cyril": "Янгиариқ тумани",
+    "name_ru": "Янгиарыкский район",
+    "name_kaa": "Yangiariq tumani"
+  },
+  {
+    "code": "XO-236",
+    "parent_code": "UZ-XO",
+    "name_uz": "Yangibozor tumani",
+    "name_uz_cyril": "Янгибозор тумани",
+    "name_ru": "Янгибазарский район",
+    "name_kaa": "Yangibozor tumani"
+  },
+  {
+    "code": "XO-237",
+    "parent_code": "UZ-XO",
+    "name_uz": "Pitnak shahri",
+    "name_uz_cyril": "Pitnak shahri",
+    "name_ru": "Pitnak shahri",
+    "name_kaa": "Pitnak shahri"
+  },
+  {
+    "code": "XO-401",
+    "parent_code": "UZ-XO",
+    "name_uz": "Urganch shahri",
+    "name_uz_cyril": "Урганч шаҳри",
+    "name_ru": "Ургенч",
+    "name_kaa": "Urganch shahri"
+  },
+  {
+    "code": "XO-406",
+    "parent_code": "UZ-XO",
+    "name_uz": "Xiva shahri",
+    "name_uz_cyril": "Хива шаҳри",
+    "name_ru": "Хива",
+    "name_kaa": "Xiva shahri"
+  }
+]

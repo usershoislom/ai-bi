@@ -1,0 +1,155 @@
+image: docker:24
+
+variables:
+    PROD_SERVER: '...'
+    DEV_SERVER: '10.10.10.23'
+    PRODUCTION_USER: 'runner'
+    TESTCONTAINERS_RYUK_DISABLED: "true"
+    DOCKER_TLS_CERTDIR: ""
+    DOCKER_HOST: tcp://docker:2375
+    DOCKER_API_VERSION: "1.43"
+
+workflow:
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "dev"'
+      variables:
+        SERVER: ${DEV_SERVER}
+        K8S_NAMESPACE: ai-medinsight
+        IMAGE_NAME: "${HARBOR_REGISTRY}/${CI_PROJECT_PATH}:dev"
+        BASE_TAG: "${HARBOR_REGISTRY}/${CI_PROJECT_PATH}/base:dev"
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      variables:
+        SERVER: ${PROD_SERVER}
+        IMAGE_NAME: "${HARBOR_REGISTRY}/${CI_PROJECT_PATH}:prod"
+        BASE_TAG: "${HARBOR_REGISTRY}/${CI_PROJECT_PATH}/base:prod"
+    - when: never 
+
+.global_before_script: &global_before_script
+  - export BUILD_DATE=$(date '+%Y-%m-%d-%s')
+  - export CONT_NAME=$IMAGE_NAME-$BUILD_DATE
+  - export DOCKERFILE=Dockerfile
+  - echo "Container name will be -- ${CONT_NAME}"
+
+include:
+  - project: 'core/templates/global-ci'
+    ref: 'main'
+    file: '.global-gitlab-ci.yml'
+
+before_script:
+  - eval $(ssh-agent -s)
+  - chmod 600 $MOH_PRIVATE_KEY
+
+stages:
+  - validate-and-check
+  - build_base       
+  - push_harbor
+  - devploy_dev
+  - deploying_services
+
+build_base_image:
+  stage: build_base
+  needs:
+    - check_gitlab_ci_yml
+  image: docker:24
+  services:
+    - name: docker:dind
+      command: ["--tls=false"]
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "dev" || $CI_COMMIT_BRANCH == "main"'
+      when: manual
+  before_script:
+    - echo "$HARBOR_PASSWORD" | docker login "$HARBOR_REGISTRY" -u "$HARBOR_USERNAME" --password-stdin
+  script:
+    - |
+      echo "Building Base Image: ${BASE_TAG}"
+    - docker build -f Dockerfile.base -t ${BASE_TAG} .
+    - docker push ${BASE_TAG}
+  tags:
+    - moh-runner-dind
+
+build_and_push_image:
+  stage: push_harbor
+  image: docker:latest
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "dev"'
+      when: manual
+  services:
+    - name: docker:dind
+      command: ["--tls=false"]
+  needs:
+    - job: check_gitlab_ci_yml
+  before_script:
+    - *global_before_script
+    - echo "$HARBOR_PASSWORD" | docker login "$HARBOR_REGISTRY" -u "$HARBOR_USERNAME" --password-stdin
+  script:
+    - | # Create Docker image
+      echo "Building Docker image: ${CONT_NAME}"
+      chmod 600 $MOH_PRIVATE_KEY
+
+      # Build Docker image
+      cd $CI_PROJECT_DIR
+
+      docker build --no-cache --build-arg BASE_IMAGE=${BASE_TAG} -f Dockerfile.dev -t ${CONT_NAME} .
+
+      docker tag ${CONT_NAME} ${CONT_NAME}
+
+      # Push to Harbor
+      echo "Pushing to Harbor..."
+      docker push ${CONT_NAME}
+
+      echo "Docker image pushed successfully!"
+      echo "Image: ${CONT_NAME}"
+      echo "${CONT_NAME}" > image_tag.txt
+  artifacts:
+    paths:
+      - image_tag.txt
+    expire_in: 10 minutes
+  tags:
+    - moh-runner-dind
+
+devploy_dev:
+  needs:
+    - job: build_and_push_image
+      artifacts: true
+  stage: devploy_dev
+  image: alpine
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "dev"'
+      when: manual
+  before_script:
+    - apk add --no-cache openssh-client 
+  script:
+    - chmod 600 $MOH_PRIVATE_KEY
+    - IMAGE=$(cat image_tag.txt)
+    - echo "Change images"
+    - |
+      ssh -o StrictHostKeyChecking=no -i $MOH_PRIVATE_KEY $PRODUCTION_USER@$SERVER << EOF
+        cd /srv/project/ai-medinsight/backend
+        yq -i ".services.backend.image = \"$IMAGE\"" docker-compose.yaml
+        docker compose run --rm backend python manage.py migrate
+        docker compose up -d --force-recreate 
+      EOF
+    - echo "docker-compose successfully chanched and ready  to deploy"
+  tags: 
+    - moh-runner-dind
+
+log_dev:
+  needs:
+    - job: check_gitlab_ci_yml
+  stage: devploy_dev
+  image: alpine
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "dev"'
+      when: manual
+  before_script:
+    - apk add --no-cache openssh-client
+    - chmod 600 $MOH_PRIVATE_KEY 
+  script:
+    - echo " ======== show logs ========== "
+    - ssh -o StrictHostKeyChecking=no -i $MOH_PRIVATE_KEY $PRODUCTION_USER@$SERVER "docker logs ai_medinsight_backend --tail=50" > backend_last_50_lines.log 2>&1
+  artifacts:
+    paths:
+      - backend_last_50_lines.log
+    expire_in: 10 minutes
+  tags: 
+    - moh-runner-dind

@@ -1,0 +1,12 @@
+ARG BASE_IMAGE
+FROM ${BASE_IMAGE}
+
+WORKDIR /app
+
+COPY --chown=appuser:appuser . .
+
+EXPOSE 8000
+
+USER appuser
+
+CMD ["python", "manage.py", "runserver", "0.0.0.0:8000"]
