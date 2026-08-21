@@ -7,7 +7,6 @@ from django.test import TestCase
 
 from api.mcp_tools import get_monitoring_report, DEFAULT_CHARTS, CHART_BUILDERS
 
-
 VALID_FROM = "01.01.2026"
 VALID_TO = "31.01.2026"
 VALID_REGION = "UZ-TO"
@@ -50,10 +49,20 @@ def _dummy_builder(regions, label_map=None, lang="uz", **kwargs):
 
 def _patch_success(self):
     """Общий набор патчей для успешного сценария."""
-    self._p_fetch = patch("api.mcp_tools._fetch_monitoring", return_value=MOCK_RAW_RESPONSE)
-    self._p_regions = patch("api.mcp_tools._extract_regions", return_value=MOCK_RAW_RESPONSE["regions"])
-    self._p_summary = patch("api.mcp_tools.build_summary", return_value={"total": 120})
-    self._p_builders = patch("api.mcp_tools.CHART_BUILDERS", {k: _dummy_builder for k in CHART_BUILDERS})
+    self._p_fetch = patch(
+        "api.mcp_tools._fetch_monitoring", return_value=MOCK_RAW_RESPONSE
+    )
+    self._p_regions = patch(
+        "api.mcp_tools._extract_regions",
+        return_value=MOCK_RAW_RESPONSE["regions"],
+    )
+    self._p_summary = patch(
+        "api.mcp_tools.build_summary", return_value={"total": 120}
+    )
+    self._p_builders = patch(
+        "api.mcp_tools.CHART_BUILDERS",
+        {k: _dummy_builder for k in CHART_BUILDERS},
+    )
 
     self._p_fetch.start()
     self._p_regions.start()
@@ -71,6 +80,7 @@ def _stop_patches(self):
 # ---------------------------------------------------------------------------
 # 1. Корректные сценарии
 # ---------------------------------------------------------------------------
+
 
 class TestMonitoringReportSuccess(TestCase):
 
@@ -95,7 +105,9 @@ class TestMonitoringReportSuccess(TestCase):
     def test_subset_of_chart_types(self):
         """chart_types='gender_split,age_groups' → строятся только 2 чарта."""
         result = get_monitoring_report(
-            VALID_FROM, VALID_TO, VALID_REGION,
+            VALID_FROM,
+            VALID_TO,
+            VALID_REGION,
             chart_types="gender_split,age_groups",
         )
         self.assertEqual(len(result["charts"]), 2)
@@ -113,17 +125,23 @@ class TestMonitoringReportSuccess(TestCase):
 
     def test_lang_ru_accepted(self):
         """lang='ru' не вызывает ошибок."""
-        result = get_monitoring_report(VALID_FROM, VALID_TO, VALID_REGION, lang="ru")
+        result = get_monitoring_report(
+            VALID_FROM, VALID_TO, VALID_REGION, lang="ru"
+        )
         self.assertNotIn("error", result)
 
     def test_lang_uz_accepted(self):
         """lang='uz' не вызывает ошибок."""
-        result = get_monitoring_report(VALID_FROM, VALID_TO, VALID_REGION, lang="uz")
+        result = get_monitoring_report(
+            VALID_FROM, VALID_TO, VALID_REGION, lang="uz"
+        )
         self.assertNotIn("error", result)
 
     def test_invalid_lang_falls_back_without_error(self):
         """Невалидный lang (например 'de') → фолбек без падения."""
-        result = get_monitoring_report(VALID_FROM, VALID_TO, VALID_REGION, lang="de")
+        result = get_monitoring_report(
+            VALID_FROM, VALID_TO, VALID_REGION, lang="de"
+        )
         self.assertNotIn("error", result)
 
     def test_disease_types_top_n_is_passed(self):
@@ -134,9 +152,17 @@ class TestMonitoringReportSuccess(TestCase):
             captured["top_n"] = top_n
             return MOCK_CHART
 
-        with patch("api.mcp_tools.CHART_BUILDERS", {**{k: _dummy_builder for k in CHART_BUILDERS}, "disease_types": disease_builder}):
+        with patch(
+            "api.mcp_tools.CHART_BUILDERS",
+            {
+                **{k: _dummy_builder for k in CHART_BUILDERS},
+                "disease_types": disease_builder,
+            },
+        ):
             get_monitoring_report(
-                VALID_FROM, VALID_TO, VALID_REGION,
+                VALID_FROM,
+                VALID_TO,
+                VALID_REGION,
                 chart_types="disease_types",
                 disease_types_top_n=5,
             )
@@ -147,6 +173,7 @@ class TestMonitoringReportSuccess(TestCase):
 # ---------------------------------------------------------------------------
 # 2. Невалидные входные данные
 # ---------------------------------------------------------------------------
+
 
 class TestMonitoringReportInvalidInput(TestCase):
 
@@ -159,7 +186,9 @@ class TestMonitoringReportInvalidInput(TestCase):
     def test_unknown_chart_type_returns_error(self):
         """Несуществующий тип чарта → ключ 'error' в ответе."""
         result = get_monitoring_report(
-            VALID_FROM, VALID_TO, VALID_REGION,
+            VALID_FROM,
+            VALID_TO,
+            VALID_REGION,
             chart_types="nonexistent_chart",
         )
         self.assertIn("error", result)
@@ -169,7 +198,9 @@ class TestMonitoringReportInvalidInput(TestCase):
     def test_mixed_valid_and_invalid_chart_types_returns_error(self):
         """Смесь валидных и невалидных типов → ошибка."""
         result = get_monitoring_report(
-            VALID_FROM, VALID_TO, VALID_REGION,
+            VALID_FROM,
+            VALID_TO,
+            VALID_REGION,
             chart_types="gender_split,totally_bad_chart",
         )
         self.assertIn("error", result)
@@ -179,11 +210,15 @@ class TestMonitoringReportInvalidInput(TestCase):
 # 3. Сетевые ошибки
 # ---------------------------------------------------------------------------
 
+
 class TestMonitoringReportNetworkErrors(TestCase):
 
     def test_http_500_returns_error(self):
         """HTTP 500 от API → ключ 'error', charts=[]."""
-        with patch("api.mcp_tools._fetch_monitoring", side_effect=_make_http_error(500)):
+        with patch(
+            "api.mcp_tools._fetch_monitoring",
+            side_effect=_make_http_error(500),
+        ):
             result = get_monitoring_report(VALID_FROM, VALID_TO, VALID_REGION)
 
         self.assertIn("error", result)
@@ -192,7 +227,10 @@ class TestMonitoringReportNetworkErrors(TestCase):
 
     def test_http_404_returns_error(self):
         """HTTP 404 → ключ 'error', charts=[]."""
-        with patch("api.mcp_tools._fetch_monitoring", side_effect=_make_http_error(404)):
+        with patch(
+            "api.mcp_tools._fetch_monitoring",
+            side_effect=_make_http_error(404),
+        ):
             result = get_monitoring_report(VALID_FROM, VALID_TO, VALID_REGION)
 
         self.assertIn("error", result)
@@ -200,7 +238,10 @@ class TestMonitoringReportNetworkErrors(TestCase):
 
     def test_connect_error_returns_error(self):
         """Сетевой сбой (ConnectError) → ключ 'error', charts=[]."""
-        with patch("api.mcp_tools._fetch_monitoring", side_effect=httpx.ConnectError("refused")):
+        with patch(
+            "api.mcp_tools._fetch_monitoring",
+            side_effect=httpx.ConnectError("refused"),
+        ):
             result = get_monitoring_report(VALID_FROM, VALID_TO, VALID_REGION)
 
         self.assertIn("error", result)
@@ -208,7 +249,9 @@ class TestMonitoringReportNetworkErrors(TestCase):
 
     def test_unexpected_exception_returns_error(self):
         """Неожиданное исключение → ключ 'error', charts=[]."""
-        with patch("api.mcp_tools._fetch_monitoring", side_effect=RuntimeError("boom")):
+        with patch(
+            "api.mcp_tools._fetch_monitoring", side_effect=RuntimeError("boom")
+        ):
             result = get_monitoring_report(VALID_FROM, VALID_TO, VALID_REGION)
 
         self.assertIn("error", result)
@@ -219,11 +262,17 @@ class TestMonitoringReportNetworkErrors(TestCase):
 # 4. Частичные сбои при построении чартов
 # ---------------------------------------------------------------------------
 
+
 class TestMonitoringReportChartErrors(TestCase):
 
     def setUp(self):
-        self._p_fetch = patch("api.mcp_tools._fetch_monitoring", return_value=MOCK_RAW_RESPONSE)
-        self._p_regions = patch("api.mcp_tools._extract_regions", return_value=MOCK_RAW_RESPONSE["regions"])
+        self._p_fetch = patch(
+            "api.mcp_tools._fetch_monitoring", return_value=MOCK_RAW_RESPONSE
+        )
+        self._p_regions = patch(
+            "api.mcp_tools._extract_regions",
+            return_value=MOCK_RAW_RESPONSE["regions"],
+        )
         self._p_summary = patch("api.mcp_tools.build_summary", return_value={})
         self._p_fetch.start()
         self._p_regions.start()
@@ -251,7 +300,9 @@ class TestMonitoringReportChartErrors(TestCase):
 
         with patch("api.mcp_tools.CHART_BUILDERS", fake_builders):
             result = get_monitoring_report(
-                VALID_FROM, VALID_TO, VALID_REGION,
+                VALID_FROM,
+                VALID_TO,
+                VALID_REGION,
                 chart_types=",".join(two_charts),
             )
 

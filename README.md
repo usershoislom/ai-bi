@@ -44,6 +44,10 @@ cp .env.example .env
 Start the development server:
 ```bash
 python manage.py runserver
+# or
+uvicorn med_insight.asgi:application --host 0.0.0.0 --port 8000
+
+# for production:
+gunicorn med_insight.asgi:application -k uvicorn.workers.UvicornWorker
 ```
 
-See `docs/authorization.md` for the MyID/DHP SSO login flow and the dev login.

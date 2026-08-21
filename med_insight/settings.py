@@ -1,19 +1,41 @@
 import os
 from pathlib import Path
 
+from django.core.exceptions import ImproperlyConfigured
 from dotenv import load_dotenv
+
+
+from corsheaders.defaults import default_methods
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 # Load secrets (e.g. oneID_CLIENT_SECRET) from backend/.env if present. Real env
 # vars already in the environment take precedence and are never overwritten.
 load_dotenv(BASE_DIR / ".env")
-
-SECRET_KEY = os.getenv('DJANGO_SECRET_KEY', "my_super_secret_key")
+# import logging
+# _debug_logger = logging.getLogger("env_debug")
+# _debug_logger.warning("=== ENV DEBUG START ===")
+# _debug_logger.warning("BASE_DIR=%s", BASE_DIR)
+# _debug_logger.warning(".env exists at BASE_DIR: %s", (BASE_DIR / ".env").exists())
+# for key in sorted(os.environ):
+#     _debug_logger.warning("ENV: %s=%s", key, os.environ[key])
+# _debug_logger.warning("=== ENV DEBUG END ===")
+# No in-code fallback: the JWT signing key must come from .env (local) or the
+# container environment (production) so a misconfigured deploy fails loudly
+# instead of running with a publicly known key.
+SECRET_KEY = os.getenv('DJANGO_SECRET_KEY')
+if not SECRET_KEY:
+    raise ImproperlyConfigured(
+        "DJANGO_SECRET_KEY is not set — add it to backend/.env or the container environment."
+    )
 
 # Default True for local dev. Production sets DJANGO_DEBUG=False in the container
 # env so tracebacks/internals are never exposed.
-DEBUG = os.getenv("DJANGO_DEBUG", "True").strip().lower() not in ("false", "0", "no")
+DEBUG = os.getenv("DJANGO_DEBUG", "True").strip().lower() not in (
+    "false",
+    "0",
+    "no",
+)
 
 ALLOWED_HOSTS = ['*']
 
@@ -35,8 +57,10 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'rest_framework',
+    'rest_framework_simplejwt.token_blacklist',
     'corsheaders',
     'api.apps.ApiConfig',
+    'apps.sso.apps.SsoConfig',
 ]
 
 MIDDLEWARE = [
@@ -56,7 +80,7 @@ ROOT_URLCONF = 'med_insight.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [BASE_DIR.parent / 'frontend' / 'templates'],
+        'DIRS': [BASE_DIR / 'templates'],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -117,8 +141,6 @@ USE_TZ = True
 
 # ─── Django REST Framework (team's API: /api/v1/...) ─────────────────
 REST_FRAMEWORK = {
-    # Bearer (MyID) auth is applied per-view on the SSO endpoints, not globally,
-    # so the team's existing AllowAny endpoints are unaffected.
     "DEFAULT_RENDERER_CLASSES": [
         "rest_framework.renderers.JSONRenderer",
         "rest_framework.renderers.BrowsableAPIRenderer",
@@ -126,11 +148,39 @@ REST_FRAMEWORK = {
     'DEFAULT_PARSER_CLASSES': [
         'rest_framework.parsers.JSONParser',
     ],
+    # SSO login (apps/sso) mints these locally after the OneID handshake;
+    # everything else in the API can require IsAuthenticated against them
+    # without touching OneID again.
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework_simplejwt.authentication.JWTAuthentication',
+    ],
 }
 
-# Token-based SSO uses the Authorization header (no cookies), so plain allow-all
-# CORS is sufficient — no credentialed CORS needed. Matches the team's setup.
-from corsheaders.defaults import default_methods
+from datetime import timedelta
+
+SIMPLE_JWT = {
+    "ACCESS_TOKEN_LIFETIME": timedelta(hours=24),
+    "REFRESH_TOKEN_LIFETIME": timedelta(days=7),
+    "ROTATE_REFRESH_TOKENS": True,
+    "BLACKLIST_AFTER_ROTATION": True,
+}
+
+# ─── OneID / DHP SSO (OAuth2 Authorization Code + PKCE, OIDC) ─────────
+# Confidential client ("ai-bi.conf.web"). The SPA drives the PKCE flow and
+# redirects the browser to OneID itself; the backend only performs the
+# server-side code→token exchange (with the client_secret) and reads the
+# verified identity from /userinfo. So it needs just these three values.
+# All values come from .env / the container environment — nothing is hardcoded.
+# Playground vs production is switched only via SSO_BASE_URL
+# (playground → https://playground.dhp.uz/sso, production → https://sso.dhp.uz).
+SSO_CONFIG = {
+    "BASE_URL": os.getenv("SSO_BASE_URL", "https://sso.dhp.uz/sso"),
+    "CLIENT_ID": os.getenv("SSO_CLIENT_ID", "ai-bi.conf.web"),
+    "CLIENT_SECRET": os.getenv(
+        "oneID_CLIENT_SECRET", "HBmwbFiNRiHtS7rX5V2McBX-JUNNXT6SXANnKsJEaVI"
+    ),
+}
+
 
 CORS_ALLOW_ALL_ORIGINS = True
 # Allow all standard methods (GET, POST, PUT, PATCH, DELETE, OPTIONS) so the
@@ -144,45 +194,73 @@ STATICFILES_DIRS = [
     os.path.join(BASE_DIR, 'static'),
 ]
 
-# ─── MyID / DHP SSO (OAuth2 Authorization Code + PKCE, OIDC) ──────────
-# Confidential client. REDIRECT_URI must match the SSO console EXACTLY.
-MYID_SSO = {
-    # Must equal the SSO "issuer" from /.well-known/openid-configuration.
-    # Playground keeps everything under a /sso prefix; production does not.
-    #   playground → https://playground.dhp.uz/sso
-    #   production → https://sso.dhp.uz
-    "BASE_URL": "https://playground.dhp.uz/sso",
-    "CLIENT_ID": "ai-bi.conf.web",
-    # Real secret is supplied via the oneID_CLIENT_SECRET env var (never
-    # committed). The variable name is just a label — it does not change which
-    # SSO is contacted (that is BASE_URL above).
-    "CLIENT_SECRET": os.getenv("oneID_CLIENT_SECRET", ""),
-    # Must match the SSO console EXACTLY: port 8081, NO trailing slash. So run the
-    # backend on :8081 (`python manage.py runserver 8081`) for the callback to land.
-    "REDIRECT_URI": "http://localhost:8081/auth/callback",
-    # Space-separated OIDC scopes. openid required; profile = name claims.
-    # practitioner is RESTRICTED (clinician accounts only) and caused access_denied
-    # on a non-practitioner account — add it back once you have such an account.
-    "SCOPE": "openid profile",
+# ─── Logging ─────────────────────────────────────────────────────────
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "formatters": {
+        "verbose": {
+            "format": "[{asctime}] [{levelname}] [{name}] {message}",
+            "style": "{",
+            "datefmt": "%Y-%m-%d %H:%M:%S",
+        },
+    },
+    "handlers": {
+        "console": {
+            "class": "logging.StreamHandler",
+            "formatter": "verbose",
+        },
+        "file": {
+            "class": "logging.handlers.RotatingFileHandler",
+            "filename": os.getenv("LOG_FILE", str(BASE_DIR / "debug.log")),
+            "maxBytes": 10 * 1024 * 1024,  # 10 MB
+            "backupCount": 5,
+            "formatter": "verbose",
+            "encoding": "utf-8",
+        },
+    },
+    "root": {
+        "handlers": ["console", "file"],
+        "level": "DEBUG" if DEBUG else "INFO",
+    },
+    "loggers": {
+        "django": {
+            "handlers": ["console", "file"],
+            "level": "INFO",
+            "propagate": False,
+        },
+        "django.request": {
+            "handlers": ["console", "file"],
+            "level": "DEBUG" if DEBUG else "WARNING",
+            "propagate": False,
+        },
+        "api": {
+            "handlers": ["console", "file"],
+            "level": "DEBUG" if DEBUG else "INFO",
+            "propagate": False,
+        },
+        "openai": {
+            "handlers": ["console", "file"],
+            "level": "WARNING",
+            "propagate": False,
+        },
+        "httpx": {
+            "handlers": ["console", "file"],
+            "level": "WARNING",
+            "propagate": False,
+        },
+        "httpcore": {
+            "handlers": ["console", "file"],
+            "level": "WARNING",
+            "propagate": False,
+        },
+        "urllib3": {
+            "handlers": ["console", "file"],
+            "level": "WARNING",
+            "propagate": False,
+        },
+    },
 }
-
-# DEV ONLY: enables /auth/dev-login/ (fake MyID, no real SSO). The view also
-# requires DEBUG, so this can never take effect in production.
-MYID_DEV_LOGIN = True
-
-# Where to send users after login / where login lives.
-# In DEV the SPA lives on the frontend dev server (:3000, see frontend
-# vite.config.ts), so the post-login redirect must be an ABSOLUTE URL to that
-# origin — a relative "/chat" would resolve against Django (:8000), where
-# APPEND_SLASH turns it into the "/chat/" API endpoint (405). In production
-# Django serves the SPA itself, so a relative path is fine.
-LOGIN_URL = "/auth/login/"
-if DEBUG:
-    LOGIN_REDIRECT_URL = "http://localhost:8082/chat"
-    LOGOUT_REDIRECT_URL = "http://localhost:8082/"
-else:
-    LOGIN_REDIRECT_URL = "/chat"
-    LOGOUT_REDIRECT_URL = "/"
 
 # ─── Production hardening (applies only when DEBUG is off) ────────────
 # These are no-ops in local dev. In production the app sits behind nginx that

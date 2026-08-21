@@ -1,30 +1,34 @@
 from django.contrib import admin
-from django.urls import path
+from django.urls import include, path
 
 from api.debug_views import NetworkDiagnosticsView
 from api.views import (
+    # chat_stream,
     index,
+    ChatStreamAPIView,
     ChatAPIView,
+    ChatListAPIView,
     ChatHistoryAPIView,
     ClearAllChatsAPIView,
     ClearSessionAPIView,
+    ExportChartsAPIView,
     HealthAPIView,
-)
-from api.sso_views import (
-    sso_token_exchange,
-    sso_refresh,
-    sso_me,
-    sso_logout,
 )
 
 urlpatterns = [
     # Root: API-only backend → bounce to the SPA in dev (avoids a bare 404).
     path("", index, name="index"),
+    # ── OneID / DHP SSO (apps/sso): /api/auth/token|refresh|logout|me/ ──
+    # Path matches the frontend's VITE_SSO_*_ENDPOINT defaults (/api/auth/...).
+    path("api/", include("apps.sso.urls")),
     # ── Team's chat API ──
     path("api/v1/health/", HealthAPIView.as_view(), name="health"),
     path("api/v1/chat/", ChatAPIView.as_view(), name="chat"),
+    path("api/v1/chat/list/", ChatListAPIView.as_view(), name="chat-list"),
     path(
-        "api/v1/chat/history/<str:session_id>/", ChatHistoryAPIView.as_view()
+        "api/v1/chat/history/<str:session_id>/",
+        ChatHistoryAPIView.as_view(),
+        name="chat-history",
     ),
     path(
         "api/v1/chat/clear-all/",
@@ -36,12 +40,14 @@ urlpatterns = [
         ClearSessionAPIView.as_view(),
         name="chat-clear-session",
     ),
-    # ── MyID / DHP SSO (token flow used by the SPA frontend) ──
-    # Frontend POSTs {code, code_verifier, redirect_uri} → tokens.
-    path("api/auth/token/", sso_token_exchange, name="sso_token"),
-    path("api/auth/refresh/", sso_refresh, name="sso_refresh"),
-    path("api/auth/me/", sso_me, name="sso_me"),
-    path("api/auth/logout/", sso_logout, name="sso_logout"),
+    path(
+        "api/v1/chat/export/<int:message_id>/<str:file_format>/",
+        ExportChartsAPIView.as_view(),
+        name="chat-export",
+    ),
     path("api/v1/debug/network/", NetworkDiagnosticsView.as_view()),
+    path(
+        "api/v1/chat/stream/", ChatStreamAPIView.as_view(), name="chat-stream"
+    ),
     path("admin/", admin.site.urls),
 ]

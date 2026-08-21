@@ -1,26 +1,33 @@
-# from mcp_tools import get_monitoring_report
-# import json
+import asyncio, os, time
+from openai import AsyncOpenAI
 
-# from_date = "01.01.2020"
-# to_date = "31.01.2026"
-# region = "UZ-TK"
-
-# result = get_monitoring_report(
-#     from_date=from_date,
-#     to_date=to_date,
-#     region_code=region,
-#     lang="ru",
-#     chart_types="disease_types"
-# )
-
-# print(result)
+client = AsyncOpenAI(
+    base_url="https://p001-w003-runai-p001.runai-inference.dc.uz/v1",
+    api_key="EMPTY",
+)
 
 
-import asyncio
-from agent import llm  # ваш объект ChatOpenAI
+async def main():
+    stream = await client.chat.completions.create(
+        model=os.getenv("LLM_MODEL", "gemma-4-31b-it"),
+        messages=[
+            {"role": "user", "content": "Расскажи длинную историю про космос"}
+        ],
+        stream=True,
+    )
+    last = time.time()
+    async for chunk in stream:
+        now = time.time()
+        print(
+            f"+{now - last:.3f}s",
+            (
+                chunk.model_dump()["choices"][0]["delta"]["content"]
+                if chunk.model_dump()["choices"][0]["delta"]["content"]
+                else ""
+            ),
+            end="",
+        )
+        last = now
 
-async def test():
-    resp = await llm.ainvoke([{"role": "user", "content": "привет"}])
-    print(resp)
 
-asyncio.run(test())
+asyncio.run(main())

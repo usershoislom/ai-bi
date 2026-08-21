@@ -1,0 +1,58 @@
+{
+  "Наманганская область": {
+    "questionnaires": 491528,
+    "mammography": 4148
+  },
+  "Самаркандская область": {
+    "questionnaires": 69699,
+    "mammography": 12603
+  },
+  "Навоийская область": {
+    "questionnaires": 48974,
+    "mammography": 1919
+  },
+  "Сурхандарьинская область": {
+    "questionnaires": 36885,
+    "mammography": 978
+  },
+  "Республика Каракалпакстан": {
+    "questionnaires": 28307,
+    "mammography": 16671
+  },
+  "Андижанская область": {
+    "questionnaires": 27160,
+    "mammography": 2478
+  },
+  "город Ташкент": {
+    "questionnaires": 22732,
+    "mammography": 1738
+  },
+  "Джизакская область": {
+    "questionnaires": 20011,
+    "mammography": 28
+  },
+  "Ферганская область": {
+    "questionnaires": 18766,
+    "mammography": 271
+  },
+  "Бухарская область": {
+    "questionnaires": 18020,
+    "mammography": 635
+  },
+  "Кашкадарьинская область": {
+    "questionnaires": 15091,
+    "mammography": 2568
+  },
+  "Ташкентская область": {
+    "questionnaires": 14033,
+    "mammography": 1023
+  },
+  "Сырдарьинская область": {
+    "questionnaires": 11425,
+    "mammography": 0
+  },
+  "Хорезмская область": {
+    "questionnaires": 10864,
+    "mammography": 606
+  }
+}

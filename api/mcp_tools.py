@@ -5,13 +5,43 @@ import os
 import httpx
 from typing import Optional
 from mcp.server.fastmcp import FastMCP
+import logging
 
+from organizations import get_organizations_for_region
+from screening_chart_builders import (
+    ChartBuildError as ScreeningChartBuildError,
+    build_region_breakdown_chart,
+    build_organization_breakdown_chart,
+)
 from icd10_data import ICD10_DATA as _ICD10_DATA
+from chart_builders import (
+    CHART_BUILDERS,
+    AVAILABLE_CHARTS,
+    REGION_LABELS,
+    ChartBuildError,
+    _extract_regions,
+    _region_label,
+    build_summary,
+    region_name_by_id,
+)
+
+logger = logging.getLogger(__name__)
+
+# Общий лимит на одновременные запросы к hc.ssv.uz по всем инструментам сразу,
+# чтобы не перегружать внешний сервер при параллельных вызовах разных туллов.
+EXTERNAL_API_CONCURRENCY_LIMIT = 10
+_external_api_semaphore = asyncio.Semaphore(EXTERNAL_API_CONCURRENCY_LIMIT)
+
+
+async def _get_with_limit(
+    client: httpx.AsyncClient, url: str, headers: dict, params: dict
+):
+    async with _external_api_semaphore:
+        return await client.get(url, headers=headers, params=params)
+
 
 parser = argparse.ArgumentParser()
-parser.add_argument(
-    "--x-api-key", required=True, help="API key for test-hc.ssv.uz"
-)
+parser.add_argument("--x-api-key", required=True, help="API key for hc.ssv.uz")
 args, unknown = parser.parse_known_args()
 
 api_key = args.x_api_key
@@ -54,8 +84,12 @@ def _request(
     start_date: Optional[str],
     end_date: Optional[str],
 ) -> dict:
-    """Perform a GET request and return the parsed JSON response."""
-    base = BASE_URLS.get(environment, BASE_URLS["test"])
+    """Perform a GET request and return the parsed JSON response.
+
+    Network/HTTP failures are returned as an {"error": ...} dict rather than
+    raised, so a single flaky upstream call doesn't crash the whole agent turn.
+    """
+    base = BASE_URLS.get(environment, BASE_URLS["prod"])
     url = f"{base}{path}"
     headers = {
         "Accept": "*/*",
@@ -63,22 +97,29 @@ def _request(
     }
     params = _build_params(organization_id, region_id, start_date, end_date)
 
-    with httpx.Client(timeout=300) as client:
-        response = client.get(url, headers=headers, params=params)
-        response.raise_for_status()
-        return response.json()
+    try:
+        with httpx.Client(timeout=300) as client:
+            response = client.get(url, headers=headers, params=params)
+            response.raise_for_status()
+            return response.json()
+    except httpx.HTTPStatusError as exc:
+        return {
+            "error": f"HTTP {exc.response.status_code}: {exc.response.text[:200]}"
+        }
+    except httpx.RequestError as exc:
+        return {"error": f"Network error calling {path}: {exc}"}
 
 
 _COMMON = """
-Args:
-    environment:     "test" (default).
-    organization_id: Filter by organisation ID (optional).
-    region_id:       Filter by region ID (optional).
-    start_date:      Start of date range, format YYYY-MM-DD (optional).
-    end_date:        End of date range, format YYYY-MM-DD (optional).
+Параметры:
+    environment:     "prod" (по умолчанию) или "test".
+    organization_id: Фильтр по ID организации (опционально).
+    region_id:       Фильтр по ID региона (опционально).
+    start_date:      Начало периода, формат YYYY-MM-DD (опционально).
+    end_date:        Конец периода, формат YYYY-MM-DD (опционально).
 
-Returns:
-    dict with keys: count (int), label (str), description (str).
+Возвращает:
+    dict с полями: count (int), label (str), description (str).
 """
 
 # ===========================================================================
@@ -88,7 +129,7 @@ Returns:
 
 @mcp.tool()
 def get_total_patients_count(
-    environment: str = "test",
+    environment: str = "prod",
     organization_id: Optional[int] = None,
     region_id: Optional[int] = None,
     start_date: Optional[str] = None,
@@ -109,7 +150,7 @@ def get_total_patients_count(
 
 @mcp.tool()
 def get_rmj_questionnaire_count(
-    environment: str = "test",
+    environment: str = "prod",
     organization_id: Optional[int] = None,
     region_id: Optional[int] = None,
     start_date: Optional[str] = None,
@@ -130,7 +171,7 @@ def get_rmj_questionnaire_count(
 
 @mcp.tool()
 def get_total_doctor_examination(
-    environment: str = "test",
+    environment: str = "prod",
     organization_id: Optional[int] = None,
     region_id: Optional[int] = None,
     start_date: Optional[str] = None,
@@ -151,7 +192,7 @@ def get_total_doctor_examination(
 
 @mcp.tool()
 def get_rmj_total_analysis(
-    environment: str = "test",
+    environment: str = "prod",
     organization_id: Optional[int] = None,
     region_id: Optional[int] = None,
     start_date: Optional[str] = None,
@@ -172,7 +213,7 @@ def get_rmj_total_analysis(
 
 @mcp.tool()
 def get_rmj_analysis_by_ai(
-    environment: str = "test",
+    environment: str = "prod",
     organization_id: Optional[int] = None,
     region_id: Optional[int] = None,
     start_date: Optional[str] = None,
@@ -193,7 +234,7 @@ def get_rmj_analysis_by_ai(
 
 @mcp.tool()
 def get_rmj_analysis_reading_1(
-    environment: str = "test",
+    environment: str = "prod",
     organization_id: Optional[int] = None,
     region_id: Optional[int] = None,
     start_date: Optional[str] = None,
@@ -214,7 +255,7 @@ def get_rmj_analysis_reading_1(
 
 @mcp.tool()
 def get_rmj_analysis_reading_2(
-    environment: str = "test",
+    environment: str = "prod",
     organization_id: Optional[int] = None,
     region_id: Optional[int] = None,
     start_date: Optional[str] = None,
@@ -235,7 +276,7 @@ def get_rmj_analysis_reading_2(
 
 @mcp.tool()
 def get_rmj_analysis_reading_3(
-    environment: str = "test",
+    environment: str = "prod",
     organization_id: Optional[int] = None,
     region_id: Optional[int] = None,
     start_date: Optional[str] = None,
@@ -261,7 +302,7 @@ def get_rmj_analysis_reading_3(
 
 @mcp.tool()
 def get_rshm_questionnaire_count(
-    environment: str = "test",
+    environment: str = "prod",
     organization_id: Optional[int] = None,
     region_id: Optional[int] = None,
     start_date: Optional[str] = None,
@@ -282,7 +323,7 @@ def get_rshm_questionnaire_count(
 
 @mcp.tool()
 def get_rshm_total_vph_count(
-    environment: str = "test",
+    environment: str = "prod",
     organization_id: Optional[int] = None,
     region_id: Optional[int] = None,
     start_date: Optional[str] = None,
@@ -303,7 +344,7 @@ def get_rshm_total_vph_count(
 
 @mcp.tool()
 def get_rshm_total_cytology_count(
-    environment: str = "test",
+    environment: str = "prod",
     organization_id: Optional[int] = None,
     region_id: Optional[int] = None,
     start_date: Optional[str] = None,
@@ -324,7 +365,7 @@ def get_rshm_total_cytology_count(
 
 @mcp.tool()
 def get_rshm_total_colposcopy_count(
-    environment: str = "test",
+    environment: str = "prod",
     organization_id: Optional[int] = None,
     region_id: Optional[int] = None,
     start_date: Optional[str] = None,
@@ -343,23 +384,6 @@ def get_rshm_total_colposcopy_count(
     )
 
 
-REGION_NAMES = {
-    1: "Qoraqalpog'iston Respublikasi",
-    2: "Andijon viloyati",
-    3: "Buxoro viloyati",
-    4: "Jizzax viloyati",
-    5: "Qashqadaryo viloyati",
-    6: "Navoiy viloyati",
-    7: "Namangan viloyati",
-    8: "Samarqand viloyati",
-    9: "Surxandaryo viloyati",
-    10: "Sirdaryo viloyati",
-    11: "Toshkent viloyati",
-    12: "Farg'ona viloyati",
-    13: "Xorazm viloyati",
-    14: "Toshkent shahri",
-}
-
 METRICS_MAP = {
     "total_patients": "/api/statistics/v1/general/total-users-count",
     "rmj_questionnaire": "/api/statistics/v1/rmj/rmj-questionnaire-count",
@@ -368,7 +392,7 @@ METRICS_MAP = {
     "rmj_analysis_ai": "/api/statistics/v1/rmj/analysis-by-ai",
     "rmj_reading_1": "/api/statistics/v1/rmj/analysis-reading-1",
     "rmj_reading_2": "/api/statistics/v1/rmj/analysis-reading-2",
-    "rmj_reading_3": "/api/statistics/v1/rmj/analysis-reading-3",
+    "rmj_reading_3": "/api/statistics/v1/rmj/analysis-reading-3-completed",
     "rshm_questionnaire": "/api/statistics/v1/rshm/rshm-questionnaire-count",
     "rshm_vph": "/api/statistics/v1/rshm/total-vph-count",
     "rshm_cytology": "/api/statistics/v1/rshm/total-cytology-count",
@@ -379,28 +403,45 @@ METRICS_MAP = {
 @mcp.tool()
 async def get_all_regions_metric(
     metric_name: str,
-    environment: str = "test",
+    environment: str = "prod",
     start_date: Optional[str] = None,
     end_date: Optional[str] = None,
-) -> list[dict]:
+    lang: str = "ru",
+) -> dict:
     """
-    Fetch a metric for ALL 14 regions in parallel. Use when you need a per-region breakdown.
+    Получить метрику по ВСЕМ 14 регионам параллельно и сразу готовый график
+    для отображения. Используй, когда нужна разбивка по регионам или если
+    в запросе не указан конкретный регион.
 
-    metric_name must be one of:
+    metric_name должен быть одним из:
     total_patients, rmj_questionnaire, doctor_examination, rmj_analysis,
     rmj_analysis_ai, rmj_reading_1, rmj_reading_2, rmj_reading_3,
     rshm_questionnaire, rshm_vph, rshm_cytology, rshm_colposcopy
 
-    Returns a list of dicts: {region_id, name, count}.
+    lang: "ru" (по умолчанию) | "uz" — язык подписей графика.
+
+    Возвращает:
+        {"data": [...], "chart": {...} | null, "error": str | null}
+        data  — [{region_id, name, count, error?}, ...] (сырые значения по каждому региону)
+        chart — ГОТОВЫЙ ОДИН объект графика (не список), вставляй его как есть
+                единственным элементом в массив "charts" финального ответа.
+                null, если график не удалось построить (см. error).
+
+    ВАЖНО: если вызываешь этот инструмент несколько раз за один ответ (для
+    разных metric_name) — из КАЖДОГО вызова возьми поле "chart" (если не null)
+    и добавь как отдельный элемент в итоговый массив "charts". Не выбирай
+    только один график и не объединяй их вручную.
     """
     if metric_name not in METRICS_MAP:
         available = ", ".join(METRICS_MAP.keys())
-        raise ValueError(
-            f"Unknown metric_name '{metric_name}'. Available: {available}"
-        )
+        return {
+            "data": [],
+            "chart": None,
+            "error": f"Unknown metric_name '{metric_name}'. Available: {available}",
+        }
 
     url_path = METRICS_MAP[metric_name]
-    base = BASE_URLS.get(environment, BASE_URLS["test"])
+    base = BASE_URLS.get(environment, BASE_URLS["prod"])
     headers = {"Accept": "*/*", "X-Api-Key": api_key}
 
     async with httpx.AsyncClient(timeout=300) as client:
@@ -408,35 +449,224 @@ async def get_all_regions_metric(
         for region_id in range(1, 15):
             params = _build_params(None, region_id, start_date, end_date)
             tasks.append(
-                client.get(f"{base}{url_path}", headers=headers, params=params)
+                _get_with_limit(client, f"{base}{url_path}", headers, params)
             )
-        responses = await asyncio.gather(*tasks)
+        responses = await asyncio.gather(*tasks, return_exceptions=True)
 
     results = []
     for region_id, resp in enumerate(responses, start=1):
-        resp.raise_for_status()
-        data = resp.json()
-        results.append(
-            {
-                "region_id": region_id,
-                "name": REGION_NAMES.get(region_id, str(region_id)),
-                "count": data.get("count", 0),
-            }
-        )
-    return results
+        name = region_name_by_id(region_id, lang)
+        if isinstance(resp, Exception):
+            results.append(
+                {
+                    "region_id": region_id,
+                    "name": name,
+                    "count": None,
+                    "error": str(resp),
+                }
+            )
+            continue
+        try:
+            resp.raise_for_status()
+            data = resp.json()
+            results.append(
+                {
+                    "region_id": region_id,
+                    "name": name,
+                    "count": data.get("count", 0),
+                }
+            )
+        except httpx.HTTPStatusError as exc:
+            results.append(
+                {
+                    "region_id": region_id,
+                    "name": name,
+                    "count": None,
+                    "error": f"HTTP {exc.response.status_code}",
+                }
+            )
 
-# _ICD10_PATH = os.path.join(
-#     os.path.dirname(os.path.abspath(__file__)), "data", "rb_icd10_fixed.json"
-# )
-# with open(_ICD10_PATH, encoding="utf-8") as _f:
-#     _ICD10_DATA = json.load(_f)
+    try:
+        chart = build_region_breakdown_chart(results, metric_name, lang=lang)
+        chart_error = None
+    except ScreeningChartBuildError as exc:
+        chart = None
+        chart_error = str(exc)
+
+    return {"data": results, "chart": chart, "error": chart_error}
+
+
+@mcp.tool()
+async def get_region_organizations_metric(
+    region_id: int,
+    metric_name: str,
+    environment: str = "prod",
+    start_date: Optional[str] = None,
+    end_date: Optional[str] = None,
+    lang: str = "ru",
+    include_organizations: bool = False,
+) -> dict:
+    """
+    Статистика по метрике для ВСЕХ медицинских организаций одной области (региона).
+    Возвращает агрегаты и готовый график — НЕ полный список организаций (чтобы не
+    перегружать контекст), если явно не запрошено include_organizations=True.
+
+    Используй этот инструмент, когда пользователь спрашивает статистику по конкретной
+    области/региону БЕЗ указания конкретной организации. Инструмент сам найдёт все
+    организации региона и соберёт по ним данные параллельно.
+
+    Args:
+        region_id:    Числовой ID региона (1-14, см. справочник регионов в системном промпте).
+        metric_name:  Одна из: total_patients, rmj_questionnaire, doctor_examination,
+                      rmj_analysis, rmj_analysis_ai, rmj_reading_1, rmj_reading_2,
+                      rmj_reading_3, rshm_questionnaire, rshm_vph, rshm_cytology,
+                      rshm_colposcopy
+        environment:  "prod" (default) или "test".
+        start_date:   Начало периода, YYYY-MM-DD (опционально).
+        end_date:     Конец периода, YYYY-MM-DD (опционально).
+        lang:         "ru" (по умолчанию) | "uz" — язык подписей графика.
+        include_organizations: True — вернуть полный список организаций с ненулевым
+                      значением (для детального разбора). По умолчанию False —
+                      используй его, если пользователь НЕ просил явно список всех
+                      организаций/клиник поимённо.
+
+    Returns:
+        {
+          "region_id": int,
+          "metric_name": str,
+          "total": int,
+          "organization_count": int,       # сколько организаций всего в регионе
+          "organizations_with_data": int,  # сколько из них с count > 0
+          "failed_count": int,             # сколько запросов упало с ошибкой
+          "chart": {...} | null,           # ГОТОВЫЙ ОДИН объект графика, вставляй as-is
+          "organizations": [...] | null,   # только если include_organizations=True
+                                            # (только count > 0, отсортировано по убыванию)
+          "error": str | null
+        }
+    """
+    if metric_name not in METRICS_MAP:
+        available = ", ".join(METRICS_MAP.keys())
+        return {
+            "error": f"Unknown metric_name '{metric_name}'. Available: {available}"
+        }
+
+    orgs = get_organizations_for_region(region_id)
+
+    if not orgs:
+        return {
+            "region_id": region_id,
+            "metric_name": metric_name,
+            "total": 0,
+            "organization_count": 0,
+            "organizations_with_data": 0,
+            "failed_count": 0,
+            "chart": None,
+            "organizations": None,
+            "error": f"Для региона {region_id} нет организаций в справочнике organizations.py.",
+        }
+
+    url_path = METRICS_MAP[metric_name]
+    base = BASE_URLS.get(environment, BASE_URLS["prod"])
+    headers = {"Accept": "*/*", "X-Api-Key": api_key}
+
+    async with httpx.AsyncClient(timeout=300) as client:
+        tasks = []
+        for org in orgs:
+            org_id = org.get("id") or org.get("organizationId")
+            params = _build_params(org_id, None, start_date, end_date)
+            tasks.append(
+                _get_with_limit(client, f"{base}{url_path}", headers, params)
+            )
+        responses = await asyncio.gather(*tasks, return_exceptions=True)
+
+    total = 0
+    failed_count = 0
+    details: list[dict] = (
+        []
+    )  # используется только для построения chart/summary, не возвращается целиком
+    for org, resp in zip(orgs, responses):
+        org_id = org.get("id") or org.get("organizationId")
+        name = org.get("name") or org.get("shortName") or str(org_id)
+
+        if isinstance(resp, Exception):
+            failed_count += 1
+            details.append(
+                {
+                    "organization_id": org_id,
+                    "name": name,
+                    "count": None,
+                    "error": str(resp),
+                }
+            )
+            continue
+        try:
+            resp.raise_for_status()
+            data = resp.json()
+            count = data.get("count", 0)
+            total += count
+            details.append(
+                {"organization_id": org_id, "name": name, "count": count}
+            )
+        except httpx.HTTPStatusError as exc:
+            failed_count += 1
+            details.append(
+                {
+                    "organization_id": org_id,
+                    "name": name,
+                    "count": None,
+                    "error": f"HTTP {exc.response.status_code}",
+                }
+            )
+
+    try:
+        chart = build_organization_breakdown_chart(
+            details,
+            metric_name,
+            region_name=region_name_by_id(region_id, lang),
+            lang=lang,
+        )
+        chart_error = None
+    except ScreeningChartBuildError as exc:
+        chart = None
+        chart_error = str(exc)
+
+    nonzero = sorted(
+        (o for o in details if o.get("count")),
+        key=lambda o: o["count"],
+        reverse=True,
+    )
+
+    result = {
+        "region_id": region_id,
+        "metric_name": metric_name,
+        "total": total,
+        "organization_count": len(orgs),
+        "organizations_with_data": len(nonzero),
+        "failed_count": failed_count,
+        "chart": chart,
+        "organizations": None,
+        "error": chart_error,
+    }
+
+    if include_organizations:
+        result["organizations"] = [
+            {
+                "organization_id": o["organization_id"],
+                "name": o["name"],
+                "count": o["count"],
+            }
+            for o in nonzero
+        ]
+
+    return result
+
 
 @mcp.tool()
 def search_icd(query: str, limit: int = 10) -> list[dict]:
     """
-    Search ICD-10 disease codes by name (Russian or Uzbek) or by code fragment.
-    Always call this first when user mentions a disease by name.
-    Returns: [{id, code, name_ru, name_uz, level, is_last_level}]
+    Поиск кодов МКБ-10 по названию (на русском или узбекском) или по фрагменту кода.
+    Всегда вызывай этот инструмент первым, если пользователь упоминает болезнь по названию.
+    Возвращает: [{id, code, name_ru, name_uz, level, is_last_level}]
     """
     q = query.lower()
     results = []
@@ -459,19 +689,6 @@ def search_icd(query: str, limit: int = 10) -> list[dict]:
             break
     return results
 
-
-import logging
-
-from chart_builders import (
-    CHART_BUILDERS,
-    AVAILABLE_CHARTS,
-    REGION_LABELS,
-    ChartBuildError,
-    _extract_regions,
-    build_summary,
-)
-
-logger = logging.getLogger(__name__)
 
 DEFAULT_CHARTS = [
     "region_total_cases",
@@ -498,6 +715,7 @@ for d in _DISTRICTS_DATA:
 _DISTRICT_BY_CODE = {d["code"]: d for d in _DISTRICTS_DATA}
 SUPPORTED_LANGS = {"ru", "uz"}
 
+
 @mcp.tool()
 def get_monitoring_report(
     from_date: str,
@@ -508,27 +726,26 @@ def get_monitoring_report(
     lang: str = "uz",
 ) -> dict:
     """
-    Epidemiological monitoring data from ykem.sanepid.uz,
-    combined with ready-to-render chart configurations.
+    Данные эпидемиологического мониторинга с ykem.sanepid.uz,
+    вместе с готовыми конфигурациями графиков для отображения.
 
     Args:
-        from_date:          Start date, format DD.MM.YYYY  (e.g. "01.05.2026")
-        to_date:            End date,   format DD.MM.YYYY  (e.g. "31.05.2026")
+        from_date:          Начало периода, формат DD.MM.YYYY (например "01.05.2026")
+        to_date:            Конец периода,   формат DD.MM.YYYY (например "31.05.2026")
         region_code:        UZ-AN | UZ-BU | UZ-FA | UZ-JI | UZ-NG | UZ-NW |
                             UZ-QA | UZ-QR | UZ-SA | UZ-SI | UZ-SU | UZ-TK |
                             UZ-TO | UZ-XO
-        chart_types:        Comma-separated chart types to build, e.g. "gender_split, age_groups".
-                            Available: region_total_cases, confirmed_vs_unconfirmed,
+        chart_types:        Через запятую типы графиков, напр. "gender_split, age_groups".
+                            Доступны: region_total_cases, confirmed_vs_unconfirmed,
                             age_groups, gender_split, disease_types
-                            Default: all five charts.
-
-        disease_types_top_n: Top-N ICD-10 groups for disease_types chart (default 10).
-        lang:               Response language for chart labels: "uz" (default) | "ru".
-                            Pass "ru" when the user writes in Russian.
+                            По умолчанию: все пять графиков.
+        disease_types_top_n: Топ-N групп МКБ-10 для графика disease_types (по умолчанию 10).
+        lang:               Язык подписей: "uz" (по умолчанию) | "ru".
+                            Передавай "ru", если пользователь пишет на русском.
 
     Returns:
         {"summary": {...}, "charts": [...], "errors": [...]}
-        On failure: {"error": "...", "charts": [], "errors": []}
+        При ошибке: {"error": "...", "charts": [], "errors": []}
     """
     if chart_types:
         requested = [c.strip() for c in chart_types.split(",") if c.strip()]
@@ -536,7 +753,7 @@ def get_monitoring_report(
         requested = list(DEFAULT_CHARTS)
 
     lang = lang if lang in SUPPORTED_LANGS else "ru"
-    # 1. Validate chart names
+
     unknown = [c for c in requested if c not in CHART_BUILDERS]
     if unknown:
         return {
@@ -545,7 +762,6 @@ def get_monitoring_report(
             "errors": [],
         }
 
-    # 2. Fetch raw data
     try:
         raw = _fetch_monitoring(from_date, to_date, region_code)
     except httpx.HTTPStatusError as exc:
@@ -564,17 +780,20 @@ def get_monitoring_report(
     try:
         regions = _extract_regions(raw)
     except ChartBuildError as exc:
-        return {"error": f"Error in building charts {str(exc)}", "charts": [], "errors": []}
+        return {
+            "error": f"Error in building charts {str(exc)}",
+            "charts": [],
+            "errors": [],
+        }
 
     label_map = _build_label_map(regions, lang)
-    # 5. Build summary
+
     try:
         summary = build_summary(regions)
     except Exception as exc:
         logger.warning("build_summary failed: %s", exc)
         summary = {}
 
-    # 6. Build charts
     built_charts: list[dict] = []
     chart_errors: list[str] = []
 
@@ -601,7 +820,7 @@ def get_monitoring_report(
             chart_errors.append(msg)
 
     return {
-        "text": summary,
+        "summary": summary,
         "charts": built_charts,
         "errors": chart_errors,
     }
@@ -626,10 +845,10 @@ def _build_label_map(regions: list[dict], lang: str) -> dict[str, str]:
     """
     Build a code → name dict for all regionCode values in the data.
 
-    If a code is a standard UZ-* region code → use REGION_LABELS.
+    If a code is a standard UZ-* region code → resolved via _region_label.
     If it's a district code (e.g. "TO-401") → look up in _DISTRICT_BY_CODE
     and return name_uz or name_ru depending on lang.
-    Unknown codes are left as-is (empty entry → _region_label falls back to code).
+    Unknown codes are left as-is (empty entry → falls back to the code itself).
     """
     label_map: dict[str, str] = {}
     name_field = "name_uz" if lang == "uz" else "name_ru"
@@ -638,14 +857,15 @@ def _build_label_map(regions: list[dict], lang: str) -> dict[str, str]:
         if not code or code in label_map:
             continue
 
-        if code in REGION_LABELS:
-            label_map[code] = REGION_LABELS[code]
+        resolved = _region_label(code, lang=lang)
+        if resolved != code:
+            label_map[code] = resolved
         elif code in _DISTRICT_BY_CODE:
             district = _DISTRICT_BY_CODE[code]
             label_map[code] = (
                 district.get(name_field) or district.get("name_ru") or code
             )
-        # else: unknown code, _region_label will return it as-is
+        # else: unknown code, falls back to the code itself downstream
     return label_map
 
 
@@ -674,4 +894,4 @@ def get_districts_by_region(code: str) -> dict:
 
 
 if __name__ == "__main__":
-    mcp.run(transport='stdio')
+    mcp.run(transport="stdio")

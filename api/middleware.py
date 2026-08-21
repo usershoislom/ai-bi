@@ -1,5 +1,8 @@
+import logging
 import time
 from datetime import datetime
+
+logger = logging.getLogger(__name__)
 
 
 class RequestLoggingMiddleware:
@@ -9,26 +12,47 @@ class RequestLoggingMiddleware:
     def __call__(self, request):
         start_time = time.time()
 
-        print("\n" + "=" * 40)
-        print(f"[{datetime.now()}] ВХОДЯЩИЙ ЗАПРОС")
-        print(f"[{datetime.now()}] Method: {request.method}")
-        print(f"[{datetime.now()}] Full URL: {request.build_absolute_uri()}")
-        print(
-            f"[{datetime.now()}] Client IP: {request.META.get('REMOTE_ADDR')}"
-        )
-        print(
-            f"[{datetime.now()}] Content-Type: {request.headers.get('Content-Type')}"
-        )
-        print(
-            f"[{datetime.now()}] Body length: {len(request.body) if hasattr(request, 'body') else 'N/A'}"
-        )
-        print("=" * 40 + "\n")
+        is_auth_path = "/auth/" in request.path
+        try:
+            body_preview = (
+                "<hidden: auth endpoint>"
+                if is_auth_path
+                else (
+                    request.body[:500].decode("utf-8", errors="replace")
+                    if request.body
+                    else ""
+                )
+            )
+        except Exception:
+            body_preview = "<unreadable>"
 
-        # Убрали await, вызываем как обычную функцию
+        logger.debug(
+            ">>> REQUEST  %s %s | IP=%s | Content-Type=%s | Body=%s",
+            request.method,
+            request.build_absolute_uri(),
+            request.META.get("REMOTE_ADDR"),
+            request.headers.get("Content-Type", ""),
+            body_preview,
+        )
+
         response = self.get_response(request)
 
         elapsed = time.time() - start_time
-        print(f"[{datetime.now()}] ⏱️ Запрос обработан за {elapsed:.2f} сек")
-        print(f"[{datetime.now()}] Статус ответа: {response.status_code}")
+        logger.debug(
+            "<<< RESPONSE %s %s | status=%s | %.3fs",
+            request.method,
+            request.path,
+            response.status_code,
+            elapsed,
+        )
+
+        if response.status_code >= 400:
+            logger.warning(
+                "HTTP %s on %s %s (%.3fs)",
+                response.status_code,
+                request.method,
+                request.path,
+                elapsed,
+            )
 
         return response

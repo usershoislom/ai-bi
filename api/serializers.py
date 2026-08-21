@@ -8,12 +8,27 @@ class ChatMessageSerializer(serializers.ModelSerializer):
         fields = ["id", "role", "text", "raw_json", "created_at"]
 
 
+class ChatSessionListSerializer(serializers.ModelSerializer):
+    """Для левой панели: список чатов юзера без содержимого сообщений."""
+
+    class Meta:
+        model = ChatSession
+        fields = ["id", "session_id", "title", "created_at", "updated_at"]
+
+
 class ChatSessionSerializer(serializers.ModelSerializer):
     messages = ChatMessageSerializer(many=True, read_only=True)
 
     class Meta:
         model = ChatSession
-        fields = ["id", "session_id", "created_at", "updated_at", "messages"]
+        fields = [
+            "id",
+            "session_id",
+            "title",
+            "created_at",
+            "updated_at",
+            "messages",
+        ]
 
 
 class ChatRequestSerializer(serializers.Serializer):

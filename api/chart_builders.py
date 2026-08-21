@@ -18,26 +18,91 @@ def _icd_label(code: str, lang: str = "ru") -> str:
     return entry.get(lang) or entry.get("ru") or code
 
 
-
 class ChartBuildError(Exception):
     """Raised when a chart cannot be built from the supplied data."""
 
-REGION_LABELS: dict[str, str] = {
-    "UZ-AN": "Andijon",
-    "UZ-BU": "Buxoro",
-    "UZ-FA": "Farg'ona",
-    "UZ-JI": "Jizzax",
-    "UZ-NG": "Namangan",
-    "UZ-NW": "Navoiy",
-    "UZ-QA": "Qashqadaryo",
-    "UZ-QR": "Qoraqalpog'iston",
-    "UZ-SA": "Samarqand",
-    "UZ-SI": "Sirdaryo",
-    "UZ-SU": "Surxandaryo",
-    "UZ-TK": "Toshkent shahri",
-    "UZ-TO": "Toshkent viloyati",
-    "UZ-XO": "Xorazm",
+
+# числовой region_id (как в system prompt / hc.ssv.uz API) → код региона (как в REGION_LABELS)
+REGION_ID_TO_CODE: dict[int, str] = {
+    1: "UZ-QR",
+    2: "UZ-AN",
+    3: "UZ-BU",
+    4: "UZ-JI",
+    5: "UZ-QA",
+    6: "UZ-NW",
+    7: "UZ-NG",
+    8: "UZ-SA",
+    9: "UZ-SU",
+    10: "UZ-SI",
+    11: "UZ-TO",
+    12: "UZ-FA",
+    13: "UZ-XO",
+    14: "UZ-TK",
 }
+
+
+def region_name_by_id(region_id: int, lang: str = "ru") -> str:
+    """
+    Resolve a numeric region_id (1-14, as used by hc.ssv.uz endpoints)
+    to a human-readable name in the given language.
+    """
+    code = REGION_ID_TO_CODE.get(region_id)
+    if not code:
+        return str(region_id)
+    return _region_label(code, lang=lang)
+
+
+REGION_LABELS: dict[str, dict[str, str]] = {
+    "ru": {
+        "UZ-AN": "Андижанская область",
+        "UZ-BU": "Бухарская область",
+        "UZ-FA": "Ферганская область",
+        "UZ-JI": "Джизакская область",
+        "UZ-NG": "Наманганская область",
+        "UZ-NW": "Навоийская область",
+        "UZ-QA": "Кашкадарьинская область",
+        "UZ-QR": "Республика Каракалпакстан",
+        "UZ-SA": "Самаркандская область",
+        "UZ-SI": "Сырдарьинская область",
+        "UZ-SU": "Сурхандарьинская область",
+        "UZ-TK": "город Ташкент",
+        "UZ-TO": "Ташкентская область",
+        "UZ-XO": "Хорезмская область",
+    },
+    "uz": {
+        "UZ-AN": "Andijon",
+        "UZ-BU": "Buxoro",
+        "UZ-FA": "Farg'ona",
+        "UZ-JI": "Jizzax",
+        "UZ-NG": "Namangan",
+        "UZ-NW": "Navoiy",
+        "UZ-QA": "Qashqadaryo",
+        "UZ-QR": "Qoraqalpog'iston",
+        "UZ-SA": "Samarqand",
+        "UZ-SI": "Sirdaryo",
+        "UZ-SU": "Surxandaryo",
+        "UZ-TK": "Toshkent shahri",
+        "UZ-TO": "Toshkent viloyati",
+        "UZ-XO": "Xorazm",
+    },
+}
+
+# REGION_LABELS: dict[str, str] = {
+#     "UZ-AN": "Andijon",
+#     "UZ-BU": "Buxoro",
+#     "UZ-FA": "Farg'ona",
+#     "UZ-JI": "Jizzax",
+#     "UZ-NG": "Namangan",
+#     "UZ-NW": "Navoiy",
+#     "UZ-QA": "Qashqadaryo",
+#     "UZ-QR": "Qoraqalpog'iston",
+#     "UZ-SA": "Samarqand",
+#     "UZ-SI": "Sirdaryo",
+#     "UZ-SU": "Surxandaryo",
+#     "UZ-TK": "Toshkent shahri",
+#     "UZ-TO": "Toshkent viloyati",
+#     "UZ-XO": "Xorazm",
+# }
 
 AGE_KEYS: list[str] = [
     "age_0_3",
@@ -89,7 +154,6 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
 }
 
 
-
 def _t(lang: str, key: str, **kwargs) -> str:
     """Get translated string, fallback to Russian."""
     translations = TRANSLATIONS.get(lang, TRANSLATIONS["ru"])
@@ -119,14 +183,19 @@ def _extract_regions(raw: dict) -> list[dict]:
     return regions
 
 
-def _region_label(code: str, label_map: dict[str, str] | None = None) -> str:
+def _region_label(
+    code: str,
+    label_map: dict[str, str] | None = None,
+    lang: str = "ru",
+) -> str:
     """
     Resolve a region/district code to a human-readable name.
-    Priority: label_map (districts) → REGION_LABELS → raw code.
+    Priority: label_map (districts) → REGION_LABELS[lang] → raw code.
     """
     if label_map and code in label_map:
         return label_map[code]
-    return REGION_LABELS.get(code, code)
+    labels = REGION_LABELS.get(lang, REGION_LABELS["ru"])
+    return labels.get(code, code)
 
 
 def _int(value: Any, fallback: int = 0) -> int:
@@ -144,6 +213,15 @@ def build_chart_region_total_cases(
     label_map: dict[str, str] | None = None,
     lang: str = "ru",
 ) -> dict:
+    logger.info(
+        "build_chart_region_total_cases: regions=%s, label_map=%s, lang=%s",
+        regions,
+        label_map,
+        lang,
+    )
+    logger.info(
+        "------------------------------------------------------------------------------------------------"
+    )
     if not regions:
         raise ChartBuildError(
             "build_chart_region_total_cases: empty region list."
@@ -152,11 +230,13 @@ def build_chart_region_total_cases(
     sorted_r = sorted(
         regions, key=lambda r: _int(r.get("totalCases")), reverse=True
     )
-    
+
     return {
         "type": "bar_horizontal",
         "title": _t(lang, "region_total_cases"),
-        "xAxis": [_region_label(r["regionCode"], label_map) for r in sorted_r],
+        "xAxis": [
+            _region_label(r["regionCode"], label_map, lang) for r in sorted_r
+        ],
         "series": [
             {
                 "name": _t(lang, "cases"),
@@ -164,6 +244,33 @@ def build_chart_region_total_cases(
             }
         ],
     }
+
+
+# def build_chart_region_total_cases(
+#     regions: list[dict],
+#     label_map: dict[str, str] | None = None,
+#     lang: str = "ru",
+# ) -> dict:
+#     if not regions:
+#         raise ChartBuildError(
+#             "build_chart_region_total_cases: empty region list."
+#         )
+
+#     sorted_r = sorted(
+#         regions, key=lambda r: _int(r.get("totalCases")), reverse=True
+#     )
+
+#     return {
+#         "type": "bar_horizontal",
+#         "title": _t(lang, "region_total_cases"),
+#         "xAxis": [_region_label(r["regionCode"], label_map) for r in sorted_r],
+#         "series": [
+#             {
+#                 "name": _t(lang, "cases"),
+#                 "data": [_int(r.get("totalCases")) for r in sorted_r],
+#             }
+#         ],
+#     }
 
 
 def build_chart_confirmed_vs_unconfirmed(
@@ -179,7 +286,9 @@ def build_chart_confirmed_vs_unconfirmed(
     sorted_r = sorted(
         regions, key=lambda r: _int(r.get("totalCases")), reverse=True
     )
-    labels = [_region_label(r["regionCode"], label_map) for r in sorted_r]
+    labels = [
+        _region_label(r["regionCode"], label_map, lang) for r in sorted_r
+    ]
     return {
         "type": "bar_horizontal",
         "title": _t(lang, "confirmed_vs_unconfirmed"),
@@ -240,13 +349,14 @@ def build_chart_gender_split(
             "build_chart_gender_split: both counts are zero."
         )
 
+    # Frontend's DonutChart reads labels from xAxis and values from
+    # series[0].data (same shape as bar/line) — a {name, value} series
+    # renders as an empty donut, so pie must use the xAxis/data shape too.
     return {
         "type": "pie",
         "title": _t(lang, "gender_split"),
-        "series": [
-            {"name": _t(lang, "male"), "value": male},
-            {"name": _t(lang, "female"), "value": female},
-        ],
+        "xAxis": [_t(lang, "male"), _t(lang, "female")],
+        "series": [{"name": _t(lang, "cases"), "data": [male, female]}],
     }
 
 

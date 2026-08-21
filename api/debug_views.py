@@ -18,8 +18,12 @@ class NetworkDiagnosticsView(View):
         result["proxy_env"] = {
             var: os.environ.get(var)
             for var in (
-                "HTTP_PROXY", "HTTPS_PROXY", "http_proxy", "https_proxy",
-                "NO_PROXY", "no_proxy",
+                "HTTP_PROXY",
+                "HTTPS_PROXY",
+                "http_proxy",
+                "https_proxy",
+                "NO_PROXY",
+                "no_proxy",
             )
         }
 
@@ -63,7 +67,9 @@ class NetworkDiagnosticsView(View):
                     "body": r.text[:500],
                 }
         except Exception as e:
-            result["chat_completions_check"] = {"error": f"{type(e).__name__}: {e}"}
+            result["chat_completions_check"] = {
+                "error": f"{type(e).__name__}: {e}"
+            }
 
         # 6. Исходящий IP сервера (через внешний сервис) — полезно понять,
         #    с какого адреса сервер реально стучится наружу
@@ -74,4 +80,6 @@ class NetworkDiagnosticsView(View):
         except Exception as e:
             result["outbound_ip"] = {"error": f"{type(e).__name__}: {e}"}
 
-        return JsonResponse(result, json_dumps_params={"indent": 2, "ensure_ascii": False})
+        return JsonResponse(
+            result, json_dumps_params={"indent": 2, "ensure_ascii": False}
+        )
